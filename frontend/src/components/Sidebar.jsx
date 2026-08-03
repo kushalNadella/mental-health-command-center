@@ -1,0 +1,100 @@
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import {
+  LayoutDashboard,
+  GitPullRequest,
+  FileBarChart,
+  Bell,
+  Users,
+  Settings,
+  LogIn,
+  Activity,
+  X
+} from 'lucide-react';
+
+const navItems = [
+  { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { name: 'Workflow Queue', path: '/workflow-queue', icon: GitPullRequest },
+  { name: 'Reports', path: '/reports', icon: FileBarChart },
+  { name: 'Notifications', path: '/notifications', icon: Bell },
+  { name: 'User Management', path: '/user-management', icon: Users },
+  { name: 'Settings', path: '/settings', icon: Settings },
+  { name: 'Login Page', path: '/login', icon: LogIn },
+];
+
+export const Sidebar = ({ isOpen, onClose }) => {
+  return (
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div
+          onClick={onClose}
+          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 md:hidden"
+        />
+      )}
+
+      <aside
+        className={`fixed md:static top-0 left-0 bottom-0 z-50 w-64 bg-[#0b0f19] border-r border-slate-800 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+          isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'
+        }`}
+      >
+        <div>
+          {/* Header */}
+          <div className="h-16 px-6 flex items-center justify-between border-b border-slate-800">
+            <div className="flex items-center gap-2">
+              <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></div>
+              <span className="font-bold text-slate-100 text-sm tracking-wider uppercase">COMMAND CENTER</span>
+            </div>
+            <button
+              onClick={onClose}
+              className="p-1 text-slate-400 hover:text-white rounded md:hidden"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
+
+          {/* Navigation Links */}
+          <nav className="p-4 space-y-1">
+            <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+              OPERATIONS
+            </p>
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={onClose}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                      isActive
+                        ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
+                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                    }`
+                  }
+                >
+                  <Icon className="w-4 h-4" />
+                  <span>{item.name}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Footer info */}
+        <div className="p-4 border-t border-slate-800/80">
+          <div className="bg-[#131b2e] rounded-lg p-3 border border-slate-800">
+            <div className="flex items-center justify-between text-xs text-slate-400">
+              <span>Environment</span>
+              <span className="text-emerald-400 font-mono">Development</span>
+            </div>
+            <div className="flex items-center justify-between text-xs text-slate-400 mt-1">
+              <span>Sprint</span>
+              <span className="text-blue-400 font-mono">1 Foundation</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </>
+  );
+};
