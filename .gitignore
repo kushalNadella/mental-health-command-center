@@ -1,0 +1,96 @@
+# ==============================================================================
+# Mental Health Predictive Operations Command Center - Root .gitignore
+# Production-ready git ignore configuration for Full-Stack Monorepo Foundation
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Dependencies (Never commit external node modules)
+# ------------------------------------------------------------------------------
+node_modules/
+**/node_modules/
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secrets (CRITICAL SECURITY)
+# Never commit credentials, API keys, or private environment configuration.
+# Always commit .env.example files as placeholders.
+# ------------------------------------------------------------------------------
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+**/.env
+**/.env.local
+!**/.env.example
+
+# ------------------------------------------------------------------------------
+# Build & Distribution Outputs
+# ------------------------------------------------------------------------------
+dist/
+dist-ssr/
+build/
+out/
+**/dist/
+**/build/
+*.esm.js
+*.map
+
+# ------------------------------------------------------------------------------
+# Logs & Temporary Debug Files
+# ------------------------------------------------------------------------------
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.pid
+*.seed
+*.pid.lock
+
+# ------------------------------------------------------------------------------
+# Operating System & Cache Files
+# ------------------------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ------------------------------------------------------------------------------
+# IDEs, Editors & Tooling
+# ------------------------------------------------------------------------------
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# ------------------------------------------------------------------------------
+# Testing & Code Coverage
+# ------------------------------------------------------------------------------
+coverage/
+**/coverage/
+.nyc_output/
+.clover/
+
+# ------------------------------------------------------------------------------
+# Framework & Cache Artifacts
+# ------------------------------------------------------------------------------
+.eslintcache
+.stylelintcache
+.vite/
+**/.vite/
+.npm
+.cache
