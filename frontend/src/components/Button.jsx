@@ -1,16 +1,17 @@
 import React from 'react';
 
 const variants = {
-  primary: 'bg-blue-600 hover:bg-blue-500 text-white shadow-lg shadow-blue-500/20 border border-blue-500/30',
-  secondary: 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700',
-  danger: 'bg-red-600 hover:bg-red-500 text-white shadow-lg shadow-red-500/20',
-  outline: 'bg-transparent hover:bg-slate-800 text-slate-300 border border-slate-700',
+  primary: 'bg-[#2563EB] hover:bg-blue-700 text-white shadow-xs font-semibold border border-blue-600',
+  secondary: 'bg-[#334155] hover:bg-slate-600 text-[#F8FAFC] border border-slate-600 shadow-xs font-semibold',
+  success: 'bg-[#22C55E] hover:bg-emerald-600 text-white shadow-xs font-semibold border border-emerald-600',
+  danger: 'bg-[#EF4444] hover:bg-red-600 text-white shadow-xs font-semibold border border-red-600',
+  outline: 'bg-transparent hover:bg-slate-800 text-[#CBD5E1] border border-[#334155] font-medium',
 };
 
 const sizes = {
-  sm: 'px-3 py-1.5 text-xs',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-3 text-base',
+  sm: 'px-3 py-1.5 text-xs rounded-md',
+  md: 'px-4 py-2 text-sm rounded-lg',
+  lg: 'px-6 py-2.5 text-base rounded-lg',
 };
 
 export const Button = ({
@@ -25,7 +26,7 @@ export const Button = ({
   return (
     <button
       disabled={disabled || isLoading}
-      className={`inline-flex items-center justify-center font-medium rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant]} ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500/30 disabled:opacity-50 disabled:cursor-not-allowed ${variants[variant] || variants.primary} ${sizes[size]} ${className}`}
       {...props}
     >
       {isLoading ? (

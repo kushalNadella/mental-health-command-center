@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Card } from '../components/Card';
 import { Loader } from '../components/Loader';
 import { getAnalyticsDashboard } from '../services/analytics.service';
-import { LineChart, ShieldAlert, Clock, CheckCircle2, Zap, Cpu, TrendingUp } from 'lucide-react';
+import { LineChart, ShieldAlert, TrendingUp } from 'lucide-react';
 
 export const AnalyticsDashboard = () => {
   const [data, setData] = useState(null);
@@ -31,8 +31,8 @@ export const AnalyticsDashboard = () => {
 
   if (errorMsg) {
     return (
-      <div className="p-6 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-3">
-        <ShieldAlert className="w-6 h-6 shrink-0" />
+      <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-3 text-sm">
+        <ShieldAlert className="w-5 h-5 shrink-0 text-red-500" />
         <span>{errorMsg}</span>
       </div>
     );
@@ -44,66 +44,66 @@ export const AnalyticsDashboard = () => {
     <div className="space-y-6">
       {/* Header */}
       <div>
-        <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
-          <LineChart className="w-6 h-6 text-blue-400" />
+        <h1 className="text-xl font-extrabold text-[#F8FAFC] tracking-tight flex items-center gap-2">
+          <LineChart className="w-5 h-5 text-blue-500" />
           AI Operational Analytics Dashboard
         </h1>
-        <p className="text-sm text-slate-400 mt-1">Executive overview of hospital appointment attendance risks, model accuracy, and prediction metrics</p>
+        <p className="text-xs text-[#CBD5E1] mt-1">Executive overview of hospital appointment attendance risks, model accuracy, and prediction metrics</p>
       </div>
 
       {/* Summary KPI Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Total Predictions</div>
-          <div className="text-2xl font-extrabold text-slate-100 mt-1">{totalPredictions || 0}</div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Historical Logs</div>
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Total Predictions</div>
+          <div className="text-2xl font-extrabold text-[#F8FAFC] mt-1">{totalPredictions || 0}</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Historical Logs</div>
         </Card>
 
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Average Risk</div>
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Average Risk</div>
           <div className="text-2xl font-extrabold text-blue-400 mt-1 font-mono">
             {((averageNoShowProbability || 0) * 100).toFixed(1)}%
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">No-Show Prob</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">No-Show Prob</div>
         </Card>
 
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">High Risk</div>
-          <div className="text-2xl font-extrabold text-rose-400 mt-1">{highRisk || 0}</div>
-          <div className="text-[11px] text-rose-500/80 mt-0.5">Action Required</div>
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">High Risk</div>
+          <div className="text-2xl font-extrabold text-red-400 mt-1">{highRisk || 0}</div>
+          <div className="text-[10px] text-red-400 mt-0.5 font-medium">Action Required</div>
         </Card>
 
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Medium Risk</div>
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Medium Risk</div>
           <div className="text-2xl font-extrabold text-amber-400 mt-1">{mediumRisk || 0}</div>
-          <div className="text-[11px] text-amber-500/80 mt-0.5">Monitor Cadence</div>
+          <div className="text-[10px] text-amber-400 mt-0.5 font-medium">Monitor Cadence</div>
         </Card>
 
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Low Risk</div>
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Low Risk</div>
           <div className="text-2xl font-extrabold text-emerald-400 mt-1">{lowRisk || 0}</div>
-          <div className="text-[11px] text-emerald-500/80 mt-0.5">Standard Slot</div>
+          <div className="text-[10px] text-emerald-400 mt-0.5 font-medium">Standard Slot</div>
         </Card>
 
-        <Card className="p-4 bg-[#131b2e] border-slate-800">
-          <div className="text-xs text-slate-400 uppercase tracking-wider font-semibold">Model Accuracy</div>
-          <div className="text-2xl font-extrabold text-purple-400 mt-1 font-mono">
+        <Card className="p-4">
+          <div className="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Model Accuracy</div>
+          <div className="text-2xl font-extrabold text-indigo-400 mt-1 font-mono">
             {((modelAccuracy || 0.7978) * 100).toFixed(1)}%
           </div>
-          <div className="text-[11px] text-slate-500 mt-0.5">Tuned Random Forest</div>
+          <div className="text-[10px] text-slate-400 mt-0.5">Tuned Random Forest</div>
         </Card>
       </div>
 
       {/* Recent Predictions Table Card */}
       <Card className="p-6">
-        <h3 className="font-bold text-slate-200 text-sm mb-4 flex items-center gap-2">
-          <TrendingUp className="w-4 h-4 text-blue-400" />
+        <h3 className="font-bold text-[#F8FAFC] text-sm mb-4 flex items-center gap-2">
+          <TrendingUp className="w-4 h-4 text-blue-500" />
           Recent Prediction Activity Stream
         </h3>
 
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm text-slate-300">
-            <thead className="bg-[#0b0f19] text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+        <div className="overflow-x-auto rounded-lg border border-[#334155]">
+          <table className="w-full text-left text-xs text-[#CBD5E1]">
+            <thead className="bg-[#111827] font-semibold text-slate-400 uppercase tracking-wider border-b border-[#334155]">
               <tr>
                 <th className="p-3">Patient Name</th>
                 <th className="p-3">Department</th>
@@ -114,18 +114,18 @@ export const AnalyticsDashboard = () => {
                 <th className="p-3">Timestamp</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60">
+            <tbody className="divide-y divide-[#334155]/60 bg-[#1E293B]">
               {(recentPredictions || []).map((item) => (
-                <tr key={item.prediction_id} className="hover:bg-slate-800/40">
-                  <td className="p-3 font-semibold text-slate-100">{item.patient_name}</td>
-                  <td className="p-3 text-slate-300">{item.department || 'Psychiatry'}</td>
-                  <td className="p-3 font-mono text-xs text-slate-400">{item.appointment_date}</td>
-                  <td className="p-3 font-bold">{item.prediction}</td>
-                  <td className="p-3 font-mono text-xs text-blue-400">
+                <tr key={item.prediction_id} className="hover:bg-slate-700/50 transition-colors">
+                  <td className="p-3 font-semibold text-[#F8FAFC]">{item.patient_name}</td>
+                  <td className="p-3 text-[#CBD5E1]">{item.department || 'Psychiatry'}</td>
+                  <td className="p-3 font-mono text-slate-400">{item.appointment_date}</td>
+                  <td className="p-3 font-bold text-[#F8FAFC]">{item.prediction}</td>
+                  <td className="p-3 font-mono font-semibold text-blue-400">
                     {((item.no_show_probability || 0) * 100).toFixed(1)}%
                   </td>
                   <td className="p-3">
-                    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${
+                    <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
                       item.risk_level === 'High Risk' ? 'bg-red-500/10 text-red-400 border border-red-500/20' :
                       item.risk_level === 'Medium Risk' ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20' :
                       'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
@@ -133,7 +133,7 @@ export const AnalyticsDashboard = () => {
                       {item.risk_level}
                     </span>
                   </td>
-                  <td className="p-3 text-xs text-slate-400 font-mono">
+                  <td className="p-3 text-slate-400 font-mono">
                     {new Date(item.created_at).toLocaleDateString()}
                   </td>
                 </tr>

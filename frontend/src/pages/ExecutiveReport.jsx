@@ -3,7 +3,7 @@ import { Card } from '../components/Card';
 import { Button } from '../components/Button';
 import { Loader } from '../components/Loader';
 import { getExecutiveReport } from '../services/reports.service';
-import { Printer, FileText, Sparkles, ShieldAlert, Check, Cpu, Building2, HeartPulse, BrainCircuit } from 'lucide-react';
+import { Printer, Sparkles, ShieldAlert, Check, HeartPulse, BrainCircuit } from 'lucide-react';
 
 export const ExecutiveReport = () => {
   const [report, setReport] = useState(null);
@@ -36,25 +36,25 @@ export const ExecutiveReport = () => {
 
   if (errorMsg) {
     return (
-      <div className="p-6 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-3">
-        <ShieldAlert className="w-6 h-6 shrink-0" />
+      <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 flex items-center gap-3 text-sm">
+        <ShieldAlert className="w-5 h-5 shrink-0 text-red-500" />
         <span>{errorMsg}</span>
       </div>
     );
   }
 
-  const { reportTitle, generatedAt, hospitalOverview, clinicalOverview, predictionSummary, analyticsSummary, geminiExecutiveSummary, operationalRecommendations } = report || {};
+  const { reportTitle, generatedAt, hospitalOverview, clinicalOverview, predictionSummary, geminiExecutiveSummary, operationalRecommendations } = report || {};
 
   return (
     <div className="space-y-6 print:m-0 print:p-0">
       {/* Header & Print Control (Hidden in Browser Print) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 print:hidden">
         <div>
-          <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
-            <Sparkles className="w-6 h-6 text-purple-400" />
+          <h1 className="text-xl font-extrabold text-[#F8FAFC] tracking-tight flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-purple-400" />
             Consolidated Executive Intelligence Report
           </h1>
-          <p className="text-sm text-slate-400 mt-1">High-level hospital summary combining clinical throughput, operational analytics, and Gemini AI executive guidance</p>
+          <p className="text-xs text-[#CBD5E1] mt-1">High-level hospital summary combining clinical throughput, operational analytics, and Gemini AI executive guidance</p>
         </div>
 
         <Button onClick={handlePrint} variant="primary" className="flex items-center gap-2">
@@ -63,11 +63,11 @@ export const ExecutiveReport = () => {
       </div>
 
       {/* Printable Report Document Card */}
-      <div className="bg-[#131b2e] print:bg-white print:text-black border border-slate-800 print:border-none rounded-xl p-8 space-y-6">
+      <div className="bg-[#1E293B] print:bg-white print:text-black border border-[#334155] print:border-none rounded-xl p-8 shadow-sm space-y-6">
         {/* Document Header */}
-        <div className="border-b border-slate-800 print:border-slate-300 pb-4 flex justify-between items-start">
+        <div className="border-b border-[#334155] print:border-slate-300 pb-4 flex justify-between items-start">
           <div>
-            <div className="font-bold text-xl text-slate-100 print:text-black tracking-wider">
+            <div className="font-extrabold text-xl text-[#F8FAFC] print:text-black tracking-wider">
               MENTAL HEALTH COMMAND CENTER
             </div>
             <div className="text-xs text-slate-400 print:text-slate-600 uppercase font-semibold">
@@ -75,16 +75,16 @@ export const ExecutiveReport = () => {
             </div>
           </div>
           <div className="text-right text-xs text-slate-400 print:text-slate-600">
-            <div>Date: <span className="font-mono font-bold text-slate-200 print:text-black">{new Date(generatedAt).toLocaleDateString()}</span></div>
+            <div>Date: <span className="font-mono font-bold text-[#F8FAFC] print:text-black">{new Date(generatedAt).toLocaleDateString()}</span></div>
             <div>Classification: <span className="font-semibold text-purple-400 print:text-black">Executive Confidential</span></div>
           </div>
         </div>
 
         {/* Executive Metrics Overview */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-lg bg-[#0b0f19] print:bg-slate-100 border border-slate-800 print:border-slate-300 text-xs">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-lg bg-[#111827] print:bg-slate-100 border border-[#334155] print:border-slate-300 text-xs">
           <div>
             <div className="text-slate-400 print:text-slate-600 font-semibold">Hospital Patients</div>
-            <div className="text-lg font-bold text-slate-100 print:text-black mt-0.5">{hospitalOverview?.totalPatients || 0}</div>
+            <div className="text-lg font-bold text-[#F8FAFC] print:text-black mt-0.5">{hospitalOverview?.totalPatients || 0}</div>
           </div>
 
           <div>
@@ -105,7 +105,7 @@ export const ExecutiveReport = () => {
 
         {/* Clinical & Operational Overview */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="p-4 rounded-lg bg-[#0b0f19] print:bg-slate-50 border border-slate-800 print:border-slate-300 text-xs space-y-1.5">
+          <div className="p-4 rounded-lg bg-[#111827] print:bg-slate-50 border border-[#334155] print:border-slate-300 text-xs space-y-1.5">
             <h4 className="font-bold text-purple-400 print:text-purple-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <HeartPulse className="w-4 h-4" /> Clinical Consultation Overview
             </h4>
@@ -115,7 +115,7 @@ export const ExecutiveReport = () => {
             <div><span className="font-semibold text-slate-400 print:text-slate-600">Prescriptions Issued:</span> {clinicalOverview?.totalPrescriptions || 0}</div>
           </div>
 
-          <div className="p-4 rounded-lg bg-[#0b0f19] print:bg-slate-50 border border-slate-800 print:border-slate-300 text-xs space-y-1.5">
+          <div className="p-4 rounded-lg bg-[#111827] print:bg-slate-50 border border-[#334155] print:border-slate-300 text-xs space-y-1.5">
             <h4 className="font-bold text-blue-400 print:text-blue-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
               <BrainCircuit className="w-4 h-4" /> Predictive Analytics Overview
             </h4>
@@ -127,22 +127,22 @@ export const ExecutiveReport = () => {
         </div>
 
         {/* Gemini AI Executive Summary */}
-        <div className="p-4 rounded-lg bg-[#0b0f19] print:bg-slate-50 border border-slate-800 print:border-slate-300 text-xs space-y-3">
+        <div className="p-4 rounded-lg bg-purple-950/30 print:bg-slate-50 border border-purple-500/30 print:border-slate-300 text-xs space-y-3">
           <h4 className="font-bold text-purple-400 print:text-purple-800 uppercase tracking-wider flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4" /> Gemini AI Executive Guidance
+            <Sparkles className="w-4 h-4 text-purple-400" /> Gemini AI Executive Guidance
           </h4>
-          <p className="text-slate-300 print:text-black leading-relaxed font-medium">
+          <p className="text-[#F8FAFC] print:text-black leading-relaxed font-medium">
             {geminiExecutiveSummary}
           </p>
         </div>
 
         {/* Operational Recommendations List */}
-        <div className="p-4 rounded-lg bg-[#0b0f19] print:bg-slate-50 border border-slate-800 print:border-slate-300 text-xs space-y-2">
+        <div className="p-4 rounded-lg bg-[#111827] print:bg-slate-50 border border-[#334155] print:border-slate-300 text-xs space-y-2">
           <h4 className="font-bold text-emerald-400 print:text-emerald-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-            <Check className="w-4 h-4" /> Recommended Executive Actions
+            <Check className="w-4 h-4 text-emerald-400" /> Recommended Executive Actions
           </h4>
           {(operationalRecommendations || []).map((rec, i) => (
-            <div key={i} className="flex items-start gap-2 text-slate-300 print:text-black">
+            <div key={i} className="flex items-start gap-2 text-[#CBD5E1] print:text-black">
               <span className="text-emerald-400 font-bold">•</span>
               <span>{rec}</span>
             </div>
