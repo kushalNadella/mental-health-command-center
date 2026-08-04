@@ -3,7 +3,7 @@
 > An AI-powered Mental Health Operations Platform that streamlines patient management, clinical workflows, appointment scheduling, and predictive mental health analytics using modern full-stack technologies.
 
 ![Status](https://img.shields.io/badge/Status-Active-success)
-![Sprint](https://img.shields.io/badge/Sprint-4A-blue)
+![Sprint](https://img.shields.io/badge/Sprint-4B-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
 ![React](https://img.shields.io/badge/Frontend-React%20+%20Vite-61DAFB)
 ![Express](https://img.shields.io/badge/Backend-Express.js-000000)
@@ -13,9 +13,22 @@
 
 # 📌 Overview
 
-The **Mental Health Predictive Operations Command Center** is a production-ready full-stack healthcare platform designed to help hospitals and mental health centers efficiently manage patients, doctors, appointments, and clinical consultations.
+The **Mental Health Predictive Operations Command Center** is a full-stack healthcare platform designed to help hospitals and mental health centers efficiently manage patients, doctors, appointments, and clinical workflows.
 
-The system follows a modular Clean Architecture and provides secure authentication, patient management, appointment scheduling, clinical documentation, consultation workflow management, and a scalable foundation for future AI-powered mental health prediction and analytics.
+The project follows a **feature-based modular architecture** using React, Express.js, and Supabase PostgreSQL. It provides secure authentication, clinical consultation management, workflow tracking, and prepares the platform for AI-powered mental health prediction and clinical decision support.
+
+---
+# 🚀 Project Highlights
+
+- ✅ Feature-Based Clean Architecture
+- ✅ JWT & Supabase Authentication
+- ✅ Patient, Doctor & Appointment Management
+- ✅ Clinical Consultation Workflow
+- ✅ Patient Timeline & Workflow Dashboard
+- ✅ Soft Delete & Audit Tracking
+- ✅ Appointment Conflict Prevention
+- ✅ Printable Consultation Reports
+- 🚧 AI Prediction Engine (Upcoming)
 
 ---
 
@@ -26,9 +39,9 @@ The system follows a modular Clean Architecture and provides secure authenticati
 - Clean Architecture
 - Feature-Based Backend
 - React + Vite Frontend
-- Tailwind CSS UI
+- Tailwind CSS
 - Responsive Dashboard
-- Health Check API
+- REST API Foundation
 - Modular Routing
 
 ---
@@ -36,12 +49,12 @@ The system follows a modular Clean Architecture and provides secure authenticati
 ## ✅ Sprint 2 – Authentication
 
 - Supabase Authentication
-- JWT Session Management
+- JWT Authentication
 - Protected Routes
 - Session Persistence
 - Login / Logout
 - User Profile
-- Secure API Access
+- Secure REST APIs
 
 ---
 
@@ -52,102 +65,141 @@ The system follows a modular Clean Architecture and provides secure authenticati
 - Register Patient
 - Update Patient
 - Search Patients
-- Soft Delete
 - Pagination
-- Responsive CRUD Interface
+- Soft Delete
 
 ### 👨‍⚕️ Doctor Management
 
 - Register Doctor
 - Update Doctor
-- Doctor Availability
 - Search Doctors
+- Availability Status
 - Soft Delete
-- Pagination
 
 ### 📅 Appointment Management
 
-- Schedule Appointment
+- Create Appointment
 - Update Appointment
 - Cancel Appointment
 - Appointment Conflict Prevention
 - Status Tracking
-- Search & Pagination
 
 ---
 
 ## ✅ Sprint 4A – Clinical Consultation Module
 
-### 🩺 Assessment Management
+## Assessments
 
-- Record Symptoms
-- Record Diagnosis
-- Record Severity
-- Assessment Date
-- Consultation Status Tracking
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/assessments |
+| POST | /api/assessments |
+| PUT | /api/assessments/:id |
+| DELETE | /api/assessments/:id |
 
-### 📝 Clinical Notes
+---
 
-- Doctor Observations
-- Recommendations
-- Consultation Notes
-- Appointment-Based Documentation
+## Clinical Notes
 
-### 📋 Care Plans
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/clinical-notes |
+| POST | /api/clinical-notes |
+| PUT | /api/clinical-notes/:id |
+| DELETE | /api/clinical-notes/:id |
 
-- Treatment Plan
-- Therapy Recommendation
-- Lifestyle Recommendation
-- Care Status
+---
 
-### 💊 Prescription Management
+## Care Plans
 
-- Medicine Name
-- Dosage
-- Frequency
-- Duration
-- Instructions
-- Multiple Prescriptions Per Appointment
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/care-plans |
+| POST | /api/care-plans |
+| PUT | /api/care-plans/:id |
+| DELETE | /api/care-plans/:id |
 
-### 📅 Follow-up Management
+---
 
-- Follow-up Scheduling
-- Follow-up Status
-- Follow-up Reason
-- Multiple Follow-up Records
+## Prescriptions
 
-### 🔄 Consultation Workflow
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/prescriptions |
+| POST | /api/prescriptions |
+| PUT | /api/prescriptions/:id |
+| DELETE | /api/prescriptions/:id |
 
-- Appointment-Centered Clinical Workflow
-- Dynamic Patient & Doctor Resolution
-- Business Rule Validation
-- Consultation Status Progression
+---
+
+## Follow-ups
+
+| Method | Endpoint |
+|---------|----------|
+| GET | /api/follow-ups |
+| POST | /api/follow-ups |
+| PUT | /api/follow-ups/:id |
+| DELETE | /api/follow-ups/:id |
+
+---
+
+## ✅ Sprint 4B – Clinical Workflow & Patient Timeline
+
+### 📊 Workflow Dashboard
+
+- Real-time Clinical Metrics
+- Summary Cards
+- Recent Clinical Activity
+- Workflow Statistics
+
+### 👤 Patient Profile
+
+- Complete Patient Demographics
+- Expandable Consultation History
+- Linked Clinical Records
+
+### 🕒 Patient Timeline
+
+- Chronological Clinical Journey
+- Event Timeline
+- Status Badges
+- Timeline Filters
+
+### 📄 Consultation Summary
+
+- Unified Clinical Report
+- Browser Print Support
+- Workflow Progress Tracker
+- Printable Consultation Summary
 
 ---
 
 # 🏗️ System Architecture
 
-```text
-Frontend (React + Vite)
+```
+React + Vite Frontend
         │
         ▼
 Express REST API
         │
         ▼
+Authentication Layer
+        │
+        ▼
+Business Logic Layer
+        │
+        ▼
 Supabase PostgreSQL
         │
         ▼
-Authentication + Database
-        │
-        ▼
-Clinical Consultation Workflow
+Clinical Workflow Engine
 ```
 
 ---
 
 # 🗂️ Project Structure
 
-```text
+```
 mental-health-command-center
 │
 ├── backend
@@ -165,7 +217,8 @@ mental-health-command-center
 │       ├── clinicalNotes
 │       ├── carePlans
 │       ├── prescriptions
-│       └── followUps
+│       ├── followUps
+│       └── workflow
 │
 ├── frontend
 │   └── src
@@ -173,18 +226,6 @@ mental-health-command-center
 │       ├── context
 │       ├── layouts
 │       ├── pages
-│       │
-│       ├── Login.jsx
-│       ├── Dashboard.jsx
-│       ├── Patients.jsx
-│       ├── Doctors.jsx
-│       ├── Appointments.jsx
-│       ├── Assessments.jsx
-│       ├── ClinicalNotes.jsx
-│       ├── CarePlans.jsx
-│       ├── Prescriptions.jsx
-│       └── FollowUps.jsx
-│
 │       ├── routes
 │       └── services
 │
@@ -330,62 +371,17 @@ npm run dev
 | GET | /api/appointments |
 | POST | /api/appointments |
 | PUT | /api/appointments/:id |
-| DELETE | /api/appointments/:id |
+| DELETE | /api/appointments/:id |  
 
----
-
-## Assessments
+## Workflow
 
 | Method | Endpoint |
 |---------|----------|
-| GET | /api/assessments |
-| POST | /api/assessments |
-| PUT | /api/assessments/:id |
-| DELETE | /api/assessments/:id |
-
----
-
-## Clinical Notes
-
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/clinical-notes |
-| POST | /api/clinical-notes |
-| PUT | /api/clinical-notes/:id |
-| DELETE | /api/clinical-notes/:id |
-
----
-
-## Care Plans
-
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/care-plans |
-| POST | /api/care-plans |
-| PUT | /api/care-plans/:id |
-| DELETE | /api/care-plans/:id |
-
----
-
-## Prescriptions
-
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/prescriptions |
-| POST | /api/prescriptions |
-| PUT | /api/prescriptions/:id |
-| DELETE | /api/prescriptions/:id |
-
----
-
-## Follow-ups
-
-| Method | Endpoint |
-|---------|----------|
-| GET | /api/follow-ups |
-| POST | /api/follow-ups |
-| PUT | /api/follow-ups/:id |
-| DELETE | /api/follow-ups/:id |
+| GET | /api/workflow/dashboard |
+| GET | /api/workflow/patient/:patientId |
+| GET | /api/workflow/timeline/:patientId |
+| GET | /api/workflow/summary/:appointmentId |
+| GET | /api/workflow/progress/:appointmentId |
 
 ---
 
@@ -395,17 +391,11 @@ npm run dev
 
 ```env
 PORT=5000
-NODE_ENV=development
-
 SUPABASE_URL=YOUR_SUPABASE_URL
 SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
-
 JWT_SECRET=YOUR_SECRET
-
 GEMINI_API_KEY=YOUR_GEMINI_API_KEY
 ```
-
----
 
 ## Frontend `.env`
 
@@ -419,95 +409,113 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 ## 🔐 Login
 
-![Login](image-5.png)
+> ![Login](image-5.png)
 
 ---
 
 ## 📊 Dashboard
 
-![Dashboard](image.png)
+> ![Dashboard](image.png)
 
 ---
 
 ## 👤 Patient Management
 
-![Patients](image-2.png)
+> ![Patient Management](image-2.png)
 
 ---
 
 ## 👨‍⚕️ Doctor Management
 
-![Doctors](image-3.png)
+> ![Doctor Management](image-3.png)
 
 ---
 
 ## 📅 Appointment Management
 
-![Appointments](image-4.png)
+> ![Appointment Management](image-4.png)
 
 ---
 
-## 🩺 Assessment Management
+## 🩺 Assessments
 
-
-
-![Assessment Management](image-6.png)
-
+![Assessments](image-13.png)
 
 ---
 
 ## 📝 Clinical Notes
 
-
-
-
-![Clinical Notes](image-8.png)
-
+![Clinical Notes](image-14.png)
 
 ---
 
 ## 📋 Care Plans
 
-
-
-
-![Care Plans](image-11.png)
-
+![Care Plans](image-15.png)
 
 ---
 
 ## 💊 Prescriptions
 
-
-
-
-![Prescriptions](image-10.png)
-
+![Prescriptions](image-16.png)
 
 ---
 
 ## 📅 Follow-ups
 
+![Follow-ups](image-17.png)
 
+---
 
+## 📊 Workflow Dashboard
 
-![Follow-ups](image-12.png)
+![Workflow Dashboard](image-18.png)
 
+---
+
+## 👤 Patient Profile
+
+![Patient Profile](image-19.png)
+
+---
+
+## 🕒 Patient Timeline
+
+![Patient Timeline](image-20.png)
+
+---
+
+## 📄 Consultation Summary
+
+![Consultation Summary](image-21.png)
 
 ---
 
 # 🛣️ Roadmap
 
-| Sprint | Status |
-|----------|---------|
-| ✅ Sprint 1 | Foundation |
-| ✅ Sprint 2 | Authentication |
-| ✅ Sprint 3 | Database & CRUD |
-| ✅ Sprint 4A | Clinical Consultation Module |
-| 🚧 Sprint 4B | Clinical Workflow & Patient Timeline |
-| 🚧 Sprint 5 | AI Prediction Engine |
-| 🚧 Sprint 6 | Analytics & Reporting |
-| 🚧 Sprint 7 | Deployment & Production |
+## ✅ Sprint 1
+Project Foundation
+
+## ✅ Sprint 2
+Authentication & Authorization
+
+## ✅ Sprint 3
+Database Design & CRUD Foundation
+
+## ✅ Sprint 4A
+Clinical Consultation Module
+
+## ✅ Sprint 4B
+Clinical Workflow & Patient Timeline
+
+## 🚧 Sprint 5
+AI Prediction Engine
+
+## 🚧 Sprint 6
+Analytics & Reporting
+
+## 🚧 Sprint 7
+Deployment, Security & Production
 
 ---
 
@@ -516,64 +524,42 @@ VITE_API_BASE_URL=http://localhost:5000/api
 During this project, I gained practical experience in:
 
 - Designing scalable full-stack healthcare applications.
-- Implementing Clean Architecture and Feature-Based project organization.
-- Building secure REST APIs using Express.js.
-- Implementing authentication using Supabase Auth and JWT.
-- Designing relational databases with PostgreSQL.
-- Developing responsive user interfaces with React, Vite, and Tailwind CSS.
-- Creating reusable CRUD modules following software engineering best practices.
-- Designing healthcare workflows for Patients, Doctors, Appointments, and Clinical Consultations.
-- Implementing Appointment-Based Clinical Consultation Modules.
-- Building Assessment, Clinical Notes, Care Plans, Prescriptions, and Follow-up Management systems.
-- Implementing consultation workflow validation and business rules.
-- Using Git and GitHub for professional version control and project collaboration.
-
----
-
-
-# 📈 Current Project Statistics
-
-| Metric | Value |
-|---------|-------|
-| 🏗️ Architecture | Feature-Based Clean Architecture |
-| 🗄️ Database Tables | 9 |
-| 🔐 Authentication | Supabase Auth + JWT |
-| 🌐 REST API Endpoints | 35+ |
-| ⚛️ Frontend Pages | 10+ |
-| 📦 Backend Modules | 10+ |
-| 🩺 Clinical Modules | 5 |
-| 🚀 Current Sprint | Sprint 4A | 
+- Building modular REST APIs using Express.js.
+- Implementing secure authentication with Supabase Auth and JWT.
+- Designing relational databases using PostgreSQL.
+- Creating feature-based backend architecture.
+- Developing responsive React applications using Vite and Tailwind CSS.
+- Performing CRUD operations with validation and soft deletes.
+- Preventing appointment scheduling conflicts through backend business rules.
+- Aggregating data across multiple relational tables using JOIN queries.
+- Building workflow dashboards and patient timeline visualizations.
+- Developing printable consultation reports.
+- Implementing workflow progress tracking.
+- Using Git and GitHub for collaborative version control and deployment workflows.
 
 ---
 
 # 🎯 Future Enhancements
 
-- 🤖 AI Mental Health Prediction Engine
-- 📊 Analytics Dashboard
-- 📈 Mental Health Risk Scoring
-- 🧠 Clinical Decision Support
+- 🤖 AI Mental Health Risk Prediction
+- 🧠 Clinical Decision Support using Generative AI
+- 📈 Predictive Analytics Dashboard
+- 📊 Mental Health Risk Scoring
 - 📄 PDF Report Generation
-- 📧 Email Notifications
-- 📱 SMS Notifications
-- 📂 Medical File Uploads
-- 📜 Patient Timeline
-- 📊 Consultation Workflow Dashboard
-- 📅 Calendar Integration
-- 🔔 Reminder System
+- 📧 Email & SMS Notifications
+- 🔔 Appointment Reminder System
+- 📁 Medical File Uploads
+- 🕓 Complete Patient Medical Timeline
 - 👥 Role-Based Dashboards
-- 📈 Predictive Analytics
-- 📝 Audit Logs
-- ☁️ Cloud Deployment
+- 📜 Audit Logs & Activity Tracking
+- 📡 Real-Time Notifications
+- ☁️ Cloud Deployment with CI/CD
 
 ---
 
 # 👨‍💻 Author
 
-## Kushal Nadella
-
-**Integrated M.Tech (Computer Science & Engineering)**
-
-Passionate about building scalable AI-powered healthcare solutions using modern Full-Stack technologies.
+**Kushal Nadella**
 
 **GitHub**
 
@@ -587,44 +573,25 @@ https://www.linkedin.com/in/kushalnadella/
 
 # ⭐ Support
 
-If you found this project useful, please consider giving it a **⭐ Star** on GitHub.
+If you found this project helpful, please consider giving this repository a **⭐ Star** on GitHub.
 
-It motivates me to continue building and improving open-source healthcare and AI projects.
-
----
-
-## 🚀 Project Status
-
-**Current Version:** Sprint 4A Completed ✅
-
-The project currently includes:
-
-- ✅ Authentication
-- ✅ Patient Management
-- ✅ Doctor Management
-- ✅ Appointment Management
-- ✅ Clinical Consultation Workflow
-- ✅ Assessments
-- ✅ Clinical Notes
-- ✅ Care Plans
-- ✅ Prescriptions
-- ✅ Follow-ups
-
-**Next Milestone**
-
-➡️ **Sprint 4B – Clinical Workflow & Patient Timeline**
-
-The next sprint will focus on:
-
-- Patient Timeline
-- Consultation Summary
-- Workflow Dashboard
-- Unified Patient Profile
-- Clinical Progress Tracking
-- Visit History
-- Timeline Visualization
-- Workflow Analytics
+Your support motivates continued development and future AI-powered healthcare features.
 
 ---
 
-**Built with ❤️ using React, Express.js, Supabase PostgreSQL, Tailwind CSS, and modern Full-Stack Development practices.**
+## 📌 Current Project Status
+
+| Sprint | Status |
+|---------|--------|
+| Sprint 1 – Foundation | ✅ Completed |
+| Sprint 2 – Authentication | ✅ Completed |
+| Sprint 3 – Database & CRUD | ✅ Completed |
+| Sprint 4A – Clinical Consultation | ✅ Completed |
+| Sprint 4B – Clinical Workflow | ✅ Completed |
+| Sprint 5 – AI Prediction Engine | 🚧 In Progress |
+| Sprint 6 – Analytics & Reporting | ⏳ Planned |
+| Sprint 7 – Deployment & Production | ⏳ Planned |
+
+---
+
+> **Built with ❤️ using React, Vite, Express.js, Supabase PostgreSQL, Tailwind CSS, and modern Full-Stack Development practices.**
