@@ -8,6 +8,11 @@ import { Dashboard } from '../pages/Dashboard';
 import { Patients } from '../pages/Patients';
 import { Doctors } from '../pages/Doctors';
 import { Appointments } from '../pages/Appointments';
+import { Assessments } from '../pages/Assessments';
+import { ClinicalNotes } from '../pages/ClinicalNotes';
+import { CarePlans } from '../pages/CarePlans';
+import { Prescriptions } from '../pages/Prescriptions';
+import { FollowUps } from '../pages/FollowUps';
 import { WorkflowQueue } from '../pages/WorkflowQueue';
 import { Reports } from '../pages/Reports';
 import { Notifications } from '../pages/Notifications';
@@ -37,6 +42,11 @@ export const AppRouter = () => {
             <Route path="patients" element={<Patients />} />
             <Route path="doctors" element={<Doctors />} />
             <Route path="appointments" element={<Appointments />} />
+            <Route path="assessments" element={<Assessments />} />
+            <Route path="clinical-notes" element={<ClinicalNotes />} />
+            <Route path="care-plans" element={<CarePlans />} />
+            <Route path="prescriptions" element={<Prescriptions />} />
+            <Route path="follow-ups" element={<FollowUps />} />
             <Route path="workflow-queue" element={<WorkflowQueue />} />
             <Route path="reports" element={<Reports />} />
             <Route path="notifications" element={<Notifications />} />

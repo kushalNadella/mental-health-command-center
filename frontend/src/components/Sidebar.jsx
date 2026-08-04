@@ -5,6 +5,11 @@ import {
   Users,
   Stethoscope,
   Calendar,
+  ClipboardList,
+  FileText,
+  HeartPulse,
+  Pill,
+  CalendarCheck,
   GitPullRequest,
   FileBarChart,
   Bell,
@@ -17,6 +22,14 @@ const mainNavItems = [
   { name: 'Patients', path: '/patients', icon: Users },
   { name: 'Doctors', path: '/doctors', icon: Stethoscope },
   { name: 'Appointments', path: '/appointments', icon: Calendar },
+];
+
+const consultationNavItems = [
+  { name: 'Assessments', path: '/assessments', icon: ClipboardList },
+  { name: 'Clinical Notes', path: '/clinical-notes', icon: FileText },
+  { name: 'Care Plans', path: '/care-plans', icon: HeartPulse },
+  { name: 'Prescriptions', path: '/prescriptions', icon: Pill },
+  { name: 'Follow-Ups', path: '/follow-ups', icon: CalendarCheck },
 ];
 
 const secondaryNavItems = [
@@ -90,6 +103,34 @@ export const Sidebar = ({ isOpen, onClose }) => {
 
             <div>
               <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                CLINICAL CONSULTATION
+              </p>
+              <div className="space-y-1">
+                {consultationNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                          isActive
+                            ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        }`
+                      }
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.name}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
                 SYSTEM OPERATIONS
               </p>
               <div className="space-y-1">
@@ -119,16 +160,10 @@ export const Sidebar = ({ isOpen, onClose }) => {
         </div>
 
         {/* Footer info */}
-        <div className="p-4 border-t border-slate-800/80">
-          <div className="bg-[#131b2e] rounded-lg p-3 border border-slate-800">
-            <div className="flex items-center justify-between text-xs text-slate-400">
-              <span>Environment</span>
-              <span className="text-emerald-400 font-mono">Development</span>
-            </div>
-            <div className="flex items-center justify-between text-xs text-slate-400 mt-1">
-              <span>Sprint</span>
-              <span className="text-blue-400 font-mono">3 Database CRUD</span>
-            </div>
+        <div className="p-4 border-t border-slate-800">
+          <div className="flex items-center justify-between text-xs text-slate-500">
+            <span>Sprint 4A Consultation</span>
+            <span className="text-emerald-400 font-mono">v4.0.0</span>
           </div>
         </div>
       </aside>

@@ -1,6 +1,6 @@
 -- ==============================================================================
--- Mental Health Predictive Operations Command Center - Sprint 3 Database Schema
--- Supabase PostgreSQL DDL Script with Soft Deletes & Audit Columns
+-- Mental Health Predictive Operations Command Center - Sprint 4A Database Schema
+-- Supabase PostgreSQL DDL Script with Clinical Consultation Modules
 -- ==============================================================================
 
 -- Enable UUID extension if not enabled
@@ -74,6 +74,7 @@ CREATE TABLE IF NOT EXISTS appointments (
     appointment_date DATE NOT NULL,
     appointment_time TIME NOT NULL,
     status VARCHAR(50) NOT NULL DEFAULT 'Scheduled' CHECK (status IN ('Scheduled', 'Completed', 'Cancelled', 'In Progress')),
+    consultation_status VARCHAR(50) NOT NULL DEFAULT 'Pending' CHECK (consultation_status IN ('Pending', 'Assessment Completed', 'Clinical Notes Completed', 'Care Plan Completed', 'Completed')),
     notes TEXT,
     is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
     deleted_at TIMESTAMPTZ DEFAULT NULL,
@@ -81,14 +82,103 @@ CREATE TABLE IF NOT EXISTS appointments (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     created_by UUID DEFAULT NULL,
     updated_by UUID DEFAULT NULL,
-    -- Prevent duplicate doctor bookings at the exact same date and time
     CONSTRAINT unique_doctor_schedule UNIQUE (doctor_id, appointment_date, appointment_time)
+);
+
+-- ------------------------------------------------------------------------------
+-- 5. ASSESSMENTS TABLE (Sprint 4A)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS assessments (
+    assessment_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    appointment_id UUID NOT NULL UNIQUE REFERENCES appointments(appointment_id) ON DELETE CASCADE,
+    symptoms TEXT NOT NULL,
+    severity VARCHAR(50) NOT NULL CHECK (severity IN ('Mild', 'Moderate', 'Severe')),
+    diagnosis TEXT NOT NULL,
+    assessment_date DATE NOT NULL DEFAULT CURRENT_DATE,
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at TIMESTAMPTZ DEFAULT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by UUID DEFAULT NULL,
+    updated_by UUID DEFAULT NULL
+);
+
+-- ------------------------------------------------------------------------------
+-- 6. CLINICAL NOTES TABLE (Sprint 4A)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS clinical_notes (
+    note_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    appointment_id UUID NOT NULL REFERENCES appointments(appointment_id) ON DELETE CASCADE,
+    observations TEXT NOT NULL,
+    recommendations TEXT NOT NULL,
+    consultation_notes TEXT NOT NULL,
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at TIMESTAMPTZ DEFAULT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by UUID DEFAULT NULL,
+    updated_by UUID DEFAULT NULL
+);
+
+-- ------------------------------------------------------------------------------
+-- 7. CARE PLANS TABLE (Sprint 4A)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS care_plans (
+    care_plan_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    appointment_id UUID NOT NULL UNIQUE REFERENCES appointments(appointment_id) ON DELETE CASCADE,
+    treatment_plan TEXT NOT NULL,
+    therapy_recommendation TEXT NOT NULL,
+    lifestyle_recommendation TEXT,
+    care_status VARCHAR(50) NOT NULL DEFAULT 'Active' CHECK (care_status IN ('Active', 'Completed', 'Discontinued')),
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at TIMESTAMPTZ DEFAULT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by UUID DEFAULT NULL,
+    updated_by UUID DEFAULT NULL
+);
+
+-- ------------------------------------------------------------------------------
+-- 8. PRESCRIPTIONS TABLE (Sprint 4A)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS prescriptions (
+    prescription_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    appointment_id UUID NOT NULL REFERENCES appointments(appointment_id) ON DELETE CASCADE,
+    medicine_name VARCHAR(255) NOT NULL,
+    dosage VARCHAR(100) NOT NULL,
+    frequency VARCHAR(100) NOT NULL,
+    duration VARCHAR(100) NOT NULL,
+    instructions TEXT,
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at TIMESTAMPTZ DEFAULT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by UUID DEFAULT NULL,
+    updated_by UUID DEFAULT NULL
+);
+
+-- ------------------------------------------------------------------------------
+-- 9. FOLLOW_UPS TABLE (Sprint 4A)
+-- ------------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS follow_ups (
+    followup_id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    appointment_id UUID NOT NULL REFERENCES appointments(appointment_id) ON DELETE CASCADE,
+    followup_date DATE NOT NULL,
+    reason TEXT NOT NULL,
+    status VARCHAR(50) NOT NULL DEFAULT 'Scheduled' CHECK (status IN ('Scheduled', 'Completed', 'Missed')),
+    is_deleted BOOLEAN NOT NULL DEFAULT FALSE,
+    deleted_at TIMESTAMPTZ DEFAULT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    created_by UUID DEFAULT NULL,
+    updated_by UUID DEFAULT NULL
 );
 
 -- ------------------------------------------------------------------------------
 -- INDEXES FOR PERFORMANCE
 -- ------------------------------------------------------------------------------
-CREATE INDEX IF NOT EXISTS idx_patients_is_deleted ON patients(is_deleted);
-CREATE INDEX IF NOT EXISTS idx_doctors_is_deleted ON doctors(is_deleted);
-CREATE INDEX IF NOT EXISTS idx_appointments_is_deleted ON appointments(is_deleted);
-CREATE INDEX IF NOT EXISTS idx_appointments_doctor_date ON appointments(doctor_id, appointment_date, appointment_time);
+CREATE INDEX IF NOT EXISTS idx_assessments_appointment ON assessments(appointment_id);
+CREATE INDEX IF NOT EXISTS idx_clinical_notes_appointment ON clinical_notes(appointment_id);
+CREATE INDEX IF NOT EXISTS idx_care_plans_appointment ON care_plans(appointment_id);
+CREATE INDEX IF NOT EXISTS idx_prescriptions_appointment ON prescriptions(appointment_id);
+CREATE INDEX IF NOT EXISTS idx_follow_ups_appointment ON follow_ups(appointment_id);

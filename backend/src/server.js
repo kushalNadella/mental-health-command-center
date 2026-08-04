@@ -6,6 +6,11 @@ import authRoutes from './modules/auth/auth.routes.js';
 import patientRoutes from './modules/patients/patient.routes.js';
 import doctorRoutes from './modules/doctors/doctor.routes.js';
 import appointmentRoutes from './modules/appointments/appointment.routes.js';
+import assessmentRoutes from './modules/assessment/routes.js';
+import clinicalNotesRoutes from './modules/clinicalNotes/routes.js';
+import carePlanRoutes from './modules/carePlans/routes.js';
+import prescriptionRoutes from './modules/prescriptions/routes.js';
+import followUpRoutes from './modules/followUps/routes.js';
 import { errorHandler } from './shared/middleware/error.middleware.js';
 
 // Load environment variables
@@ -30,7 +35,12 @@ app.use('/api/auth', authRoutes);
 app.use('/api/patients', patientRoutes);
 app.use('/api/doctors', doctorRoutes);
 app.use('/api/appointments', appointmentRoutes);
-app.use('/', authRoutes); // Root level fallback for /login and /register
+app.use('/api/assessments', assessmentRoutes);
+app.use('/api/clinical-notes', clinicalNotesRoutes);
+app.use('/api/care-plans', carePlanRoutes);
+app.use('/api/prescriptions', prescriptionRoutes);
+app.use('/api/follow-ups', followUpRoutes);
+app.use('/', authRoutes); // Fallback for /login and /register
 
 // 404 Handler
 app.use((req, res) => {
