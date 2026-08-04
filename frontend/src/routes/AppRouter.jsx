@@ -22,6 +22,10 @@ import { PredictNoShow } from '../pages/PredictNoShow';
 import { TrainModel } from '../pages/TrainModel';
 import { PredictionHistory } from '../pages/PredictionHistory';
 import { ModelInfo } from '../pages/ModelInfo';
+import { AnalyticsDashboard } from '../pages/AnalyticsDashboard';
+import { RiskAnalytics } from '../pages/RiskAnalytics';
+import { AIInsights } from '../pages/AIInsights';
+import { PredictionReport } from '../pages/PredictionReport';
 import { WorkflowQueue } from '../pages/WorkflowQueue';
 import { Reports } from '../pages/Reports';
 import { Notifications } from '../pages/Notifications';
@@ -46,8 +50,12 @@ export const AppRouter = () => {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/prediction-dashboard" replace />} />
+            <Route index element={<Navigate to="/analytics-dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="analytics-dashboard" element={<AnalyticsDashboard />} />
+            <Route path="risk-analytics" element={<RiskAnalytics />} />
+            <Route path="ai-insights" element={<AIInsights />} />
+            <Route path="prediction-report" element={<PredictionReport />} />
             <Route path="prediction-dashboard" element={<PredictionDashboard />} />
             <Route path="predict" element={<PredictNoShow />} />
             <Route path="train-model" element={<TrainModel />} />

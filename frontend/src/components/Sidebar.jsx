@@ -19,12 +19,22 @@ import {
   Sliders,
   History,
   Cpu,
+  LineChart,
+  PieChart,
+  Sparkles,
   GitPullRequest,
   FileBarChart,
   Bell,
   Settings,
   X
 } from 'lucide-react';
+
+const analyticsNavItems = [
+  { name: 'Analytics Dashboard', path: '/analytics-dashboard', icon: LineChart },
+  { name: 'Risk Analytics', path: '/risk-analytics', icon: PieChart },
+  { name: 'AI Insights', path: '/ai-insights', icon: Sparkles },
+  { name: 'Prediction Report', path: '/prediction-report', icon: FileText },
+];
 
 const aiNavItems = [
   { name: 'AI Prediction Dashboard', path: '/prediction-dashboard', icon: BrainCircuit },
@@ -97,6 +107,34 @@ export const Sidebar = ({ isOpen, onClose }) => {
 
           {/* Navigation Links */}
           <nav className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-140px)]">
+            <div>
+              <p className="px-3 text-[10px] font-bold text-indigo-400 uppercase tracking-wider mb-2">
+                AI ANALYTICS (SPRINT 5B)
+              </p>
+              <div className="space-y-1">
+                {analyticsNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                          isActive
+                            ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        }`
+                      }
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.name}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+
             <div>
               <p className="px-3 text-[10px] font-bold text-blue-400 uppercase tracking-wider mb-2">
                 AI PREDICTIVE OPERATIONS (SPRINT 5A)
@@ -242,8 +280,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
         {/* Footer info */}
         <div className="p-4 border-t border-slate-800">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Sprint 5A AI Engine</span>
-            <span className="text-emerald-400 font-mono">v5.0.0</span>
+            <span>Sprint 5B AI Analytics</span>
+            <span className="text-emerald-400 font-mono">v5.2.0</span>
           </div>
         </div>
       </aside>
