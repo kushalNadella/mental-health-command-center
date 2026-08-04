@@ -14,6 +14,7 @@ import followUpRoutes from './modules/followUps/routes.js';
 import workflowRoutes from './modules/workflow/workflow.routes.js';
 import predictionRoutes from './modules/prediction/prediction.routes.js';
 import analyticsRoutes from './modules/analytics/analytics.routes.js';
+import reportsRoutes from './modules/reports/reports.routes.js';
 import { errorHandler } from './shared/middleware/error.middleware.js';
 
 dotenv.config();
@@ -44,6 +45,7 @@ app.use('/api/follow-ups', followUpRoutes);
 app.use('/api/workflow', workflowRoutes);
 app.use('/api/prediction', predictionRoutes);
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/reports', reportsRoutes);
 app.use('/', authRoutes);
 
 // 404 Handler

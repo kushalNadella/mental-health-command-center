@@ -29,6 +29,13 @@ import {
   X
 } from 'lucide-react';
 
+const reportsNavItems = [
+  { name: 'Reports Dashboard', path: '/reports-dashboard', icon: FileBarChart },
+  { name: 'Clinical Reports', path: '/clinical-reports', icon: HeartPulse },
+  { name: 'Operations Reports', path: '/operations-reports', icon: Activity },
+  { name: 'Executive Report', path: '/executive-report', icon: Sparkles },
+];
+
 const analyticsNavItems = [
   { name: 'Analytics Dashboard', path: '/analytics-dashboard', icon: LineChart },
   { name: 'Risk Analytics', path: '/risk-analytics', icon: PieChart },
@@ -68,7 +75,6 @@ const mainNavItems = [
 
 const secondaryNavItems = [
   { name: 'Workflow Queue', path: '/workflow-queue', icon: GitPullRequest },
-  { name: 'Reports', path: '/reports', icon: FileBarChart },
   { name: 'Notifications', path: '/notifications', icon: Bell },
   { name: 'User Management', path: '/user-management', icon: Users },
   { name: 'Settings', path: '/settings', icon: Settings },
@@ -94,7 +100,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
           {/* Header */}
           <div className="h-16 px-6 flex items-center justify-between border-b border-slate-800">
             <div className="flex items-center gap-2">
-              <div className="w-3 h-3 rounded-full bg-blue-500 animate-pulse"></div>
+              <div className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
               <span className="font-bold text-slate-100 text-sm tracking-wider uppercase">COMMAND CENTER</span>
             </div>
             <button
@@ -107,6 +113,34 @@ export const Sidebar = ({ isOpen, onClose }) => {
 
           {/* Navigation Links */}
           <nav className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-140px)]">
+            <div>
+              <p className="px-3 text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">
+                REPORTS & BI (SPRINT 6)
+              </p>
+              <div className="space-y-1">
+                {reportsNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                          isActive
+                            ? 'bg-emerald-600/10 text-emerald-400 border border-emerald-500/20 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        }`
+                      }
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.name}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+
             <div>
               <p className="px-3 text-[10px] font-bold text-indigo-400 uppercase tracking-wider mb-2">
                 AI ANALYTICS (SPRINT 5B)
@@ -280,8 +314,8 @@ export const Sidebar = ({ isOpen, onClose }) => {
         {/* Footer info */}
         <div className="p-4 border-t border-slate-800">
           <div className="flex items-center justify-between text-xs text-slate-500">
-            <span>Sprint 5B AI Analytics</span>
-            <span className="text-emerald-400 font-mono">v5.2.0</span>
+            <span>Sprint 6 Reporting & BI</span>
+            <span className="text-emerald-400 font-mono">v6.0.0</span>
           </div>
         </div>
       </aside>

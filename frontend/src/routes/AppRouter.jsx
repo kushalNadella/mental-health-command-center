@@ -26,8 +26,11 @@ import { AnalyticsDashboard } from '../pages/AnalyticsDashboard';
 import { RiskAnalytics } from '../pages/RiskAnalytics';
 import { AIInsights } from '../pages/AIInsights';
 import { PredictionReport } from '../pages/PredictionReport';
+import { ReportsDashboard } from '../pages/ReportsDashboard';
+import { ClinicalReports } from '../pages/ClinicalReports';
+import { OperationsReports } from '../pages/OperationsReports';
+import { ExecutiveReport } from '../pages/ExecutiveReport';
 import { WorkflowQueue } from '../pages/WorkflowQueue';
-import { Reports } from '../pages/Reports';
 import { Notifications } from '../pages/Notifications';
 import { UserManagement } from '../pages/UserManagement';
 import { Settings } from '../pages/Settings';
@@ -50,8 +53,12 @@ export const AppRouter = () => {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/analytics-dashboard" replace />} />
+            <Route index element={<Navigate to="/reports-dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="reports-dashboard" element={<ReportsDashboard />} />
+            <Route path="clinical-reports" element={<ClinicalReports />} />
+            <Route path="operations-reports" element={<OperationsReports />} />
+            <Route path="executive-report" element={<ExecutiveReport />} />
             <Route path="analytics-dashboard" element={<AnalyticsDashboard />} />
             <Route path="risk-analytics" element={<RiskAnalytics />} />
             <Route path="ai-insights" element={<AIInsights />} />
@@ -75,7 +82,7 @@ export const AppRouter = () => {
             <Route path="prescriptions" element={<Prescriptions />} />
             <Route path="follow-ups" element={<FollowUps />} />
             <Route path="workflow-queue" element={<WorkflowQueue />} />
-            <Route path="reports" element={<Reports />} />
+            <Route path="reports" element={<Navigate to="/reports-dashboard" replace />} />
             <Route path="notifications" element={<Notifications />} />
             <Route path="user-management" element={<UserManagement />} />
             <Route path="settings" element={<Settings />} />
