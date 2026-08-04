@@ -1,10 +1,14 @@
 import { Router } from 'express';
-import { login, register } from './auth.controller.js';
+import { login, logout, me } from './auth.controller.js';
+import { requireAuth } from './auth.middleware.js';
 
 const router = Router();
 
-// POST /login & /register
+// Public auth endpoints
 router.post('/login', login);
-router.post('/register', register);
+
+// Protected auth endpoints
+router.post('/logout', requireAuth, logout);
+router.get('/me', requireAuth, me);
 
 export default router;

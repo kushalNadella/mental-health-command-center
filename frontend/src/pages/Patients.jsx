@@ -1,0 +1,360 @@
+import React, { useState, useEffect, useCallback } from 'react';
+import { Card } from '../components/Card';
+import { Button } from '../components/Button';
+import { Input } from '../components/Input';
+import { Loader } from '../components/Loader';
+import { getPatients, createPatient, updatePatient, deletePatient } from '../services/patient.service';
+import { Users, Plus, Search, Edit2, Trash2, ShieldAlert, CheckCircle2, X } from 'lucide-react';
+
+export const Patients = () => {
+  const [patients, setPatients] = useState([]);
+  const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0, totalPages: 1 });
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState(null);
+  const [successMsg, setSuccessMsg] = useState(null);
+
+  // Modal State
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [editingPatient, setEditingPatient] = useState(null);
+  const [formData, setFormData] = useState({
+    full_name: '',
+    date_of_birth: '',
+    gender: 'Male',
+    phone_number: '',
+    email: '',
+    address: '',
+    emergency_contact: ''
+  });
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState(null);
+
+  // Delete Dialog State
+  const [deletingId, setDeletingId] = useState(null);
+
+  const fetchPatients = useCallback(async (page = 1, searchQuery = '') => {
+    setLoading(true);
+    setErrorMsg(null);
+    try {
+      const res = await getPatients({ page, limit: 10, search: searchQuery });
+      setPatients(res.data || []);
+      if (res.pagination) {
+        setPagination(res.pagination);
+      }
+    } catch (err) {
+      setErrorMsg(err.response?.data?.message || 'Failed to fetch patients list');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    fetchPatients(1, search);
+  }, [fetchPatients, search]);
+
+  const handleOpenAddModal = () => {
+    setEditingPatient(null);
+    setFormData({
+      full_name: '',
+      date_of_birth: '',
+      gender: 'Male',
+      phone_number: '',
+      email: '',
+      address: '',
+      emergency_contact: ''
+    });
+    setFormError(null);
+    setIsModalOpen(true);
+  };
+
+  const handleOpenEditModal = (patient) => {
+    setEditingPatient(patient);
+    setFormData({
+      full_name: patient.full_name || '',
+      date_of_birth: patient.date_of_birth ? patient.date_of_birth.split('T')[0] : '',
+      gender: patient.gender || 'Male',
+      phone_number: patient.phone_number || '',
+      email: patient.email || '',
+      address: patient.address || '',
+      emergency_contact: patient.emergency_contact || ''
+    });
+    setFormError(null);
+    setIsModalOpen(true);
+  };
+
+  const handleFormSubmit = async (e) => {
+    e.preventDefault();
+    setSubmitting(true);
+    setFormError(null);
+
+    try {
+      if (editingPatient) {
+        await updatePatient(editingPatient.patient_id, formData);
+        setSuccessMsg('Patient record updated successfully!');
+      } else {
+        await createPatient(formData);
+        setSuccessMsg('Patient registered successfully!');
+      }
+      setIsModalOpen(false);
+      fetchPatients(pagination.page, search);
+      setTimeout(() => setSuccessMsg(null), 3000);
+    } catch (err) {
+      const msgs = err.response?.data?.errors;
+      setFormError(msgs ? msgs.join(', ') : (err.response?.data?.message || 'Operation failed'));
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleDeleteConfirm = async () => {
+    if (!deletingId) return;
+    try {
+      await deletePatient(deletingId);
+      setSuccessMsg('Patient soft-deleted successfully!');
+      setDeletingId(null);
+      fetchPatients(pagination.page, search);
+      setTimeout(() => setSuccessMsg(null), 3000);
+    } catch (err) {
+      setErrorMsg(err.response?.data?.message || 'Failed to delete patient');
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Top Header */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-100 flex items-center gap-2">
+            <Users className="w-6 h-6 text-blue-400" />
+            Patient Records
+          </h1>
+          <p className="text-sm text-slate-400 mt-1">Manage clinical patient intake, contact profiles, and emergency contacts</p>
+        </div>
+        <Button onClick={handleOpenAddModal} variant="primary" className="flex items-center gap-2">
+          <Plus className="w-4 h-4" />
+          Register Patient
+        </Button>
+      </div>
+
+      {/* Notifications */}
+      {successMsg && (
+        <div className="p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm flex items-center gap-2">
+          <CheckCircle2 className="w-5 h-5 shrink-0" />
+          <span>{successMsg}</span>
+        </div>
+      )}
+
+      {errorMsg && (
+        <div className="p-4 rounded-lg bg-red-500/10 border border-red-500/30 text-red-400 text-sm flex items-center gap-2">
+          <ShieldAlert className="w-5 h-5 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
+      {/* Search Bar & Table Container */}
+      <Card>
+        <div className="mb-4 flex items-center gap-3">
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 absolute left-3 top-3 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search patients by name, email, or phone..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full bg-[#0b0f19] border border-slate-800 rounded-lg pl-9 pr-4 py-2 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        {loading ? (
+          <Loader message="Fetching patient database records..." />
+        ) : patients.length === 0 ? (
+          <div className="text-center py-12">
+            <p className="text-slate-400 text-sm font-medium">No patient records found.</p>
+            <p className="text-slate-500 text-xs mt-1">Click 'Register Patient' to create a new record.</p>
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-sm text-slate-300">
+              <thead className="bg-[#0b0f19] text-xs font-semibold text-slate-400 uppercase tracking-wider border-b border-slate-800">
+                <tr>
+                  <th className="p-3">Patient Name</th>
+                  <th className="p-3">DOB / Gender</th>
+                  <th className="p-3">Phone & Email</th>
+                  <th className="p-3">Emergency Contact</th>
+                  <th className="p-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800/60">
+                {patients.map((p) => (
+                  <tr key={p.patient_id} className="hover:bg-slate-800/40 transition-colors">
+                    <td className="p-3 font-semibold text-slate-100">{p.full_name}</td>
+                    <td className="p-3">
+                      <div>{p.date_of_birth ? new Date(p.date_of_birth).toLocaleDateString() : 'N/A'}</div>
+                      <span className="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">{p.gender}</span>
+                    </td>
+                    <td className="p-3">
+                      <div>{p.phone_number}</div>
+                      <div className="text-xs text-slate-400">{p.email || 'No Email'}</div>
+                    </td>
+                    <td className="p-3 text-xs text-slate-300">{p.emergency_contact}</td>
+                    <td className="p-3 text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <button
+                          onClick={() => handleOpenEditModal(p)}
+                          className="p-1.5 text-slate-400 hover:text-blue-400 rounded hover:bg-slate-800"
+                          title="Edit Patient"
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </button>
+                        <button
+                          onClick={() => setDeletingId(p.patient_id)}
+                          className="p-1.5 text-slate-400 hover:text-red-400 rounded hover:bg-slate-800"
+                          title="Delete Patient"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Pagination Controls */}
+            <div className="mt-4 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+              <span>Page {pagination.page} of {pagination.totalPages || 1} ({pagination.total} records)</span>
+              <div className="flex gap-2">
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={pagination.page <= 1}
+                  onClick={() => fetchPatients(pagination.page - 1, search)}
+                >
+                  Previous
+                </Button>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  disabled={pagination.page >= pagination.totalPages}
+                  onClick={() => fetchPatients(pagination.page + 1, search)}
+                >
+                  Next
+                </Button>
+              </div>
+            </div>
+          </div>
+        )}
+      </Card>
+
+      {/* Add / Edit Patient Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <Card className="w-full max-w-lg p-6 bg-[#131b2e] border-slate-800 relative">
+            <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+              <h3 className="text-lg font-bold text-slate-100">
+                {editingPatient ? 'Edit Patient Record' : 'Register New Patient'}
+              </h3>
+              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-white">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {formError && (
+              <div className="p-3 mb-4 rounded bg-red-500/10 border border-red-500/30 text-red-400 text-xs">
+                {formError}
+              </div>
+            )}
+
+            <form onSubmit={handleFormSubmit} className="space-y-4">
+              <Input
+                label="Full Name *"
+                value={formData.full_name}
+                onChange={(e) => setFormData({ ...formData, full_name: e.target.value })}
+                required
+              />
+
+              <div className="grid grid-cols-2 gap-4">
+                <Input
+                  label="Date of Birth *"
+                  type="date"
+                  value={formData.date_of_birth}
+                  onChange={(e) => setFormData({ ...formData, date_of_birth: e.target.value })}
+                  required
+                />
+                <div className="flex flex-col gap-1.5">
+                  <label className="text-xs font-medium text-slate-300 uppercase tracking-wider">Gender *</label>
+                  <select
+                    value={formData.gender}
+                    onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
+                    className="w-full bg-[#0b0f19] border border-slate-800 rounded-lg px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-blue-500"
+                  >
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                    <option value="Prefer Not to Say">Prefer Not to Say</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4">
+                <Input
+                  label="Phone Number *"
+                  placeholder="+1-555-0199"
+                  value={formData.phone_number}
+                  onChange={(e) => setFormData({ ...formData, phone_number: e.target.value })}
+                  required
+                />
+                <Input
+                  label="Email Address"
+                  type="email"
+                  placeholder="patient@example.com"
+                  value={formData.email}
+                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                />
+              </div>
+
+              <Input
+                label="Emergency Contact Details *"
+                placeholder="Spouse / Parent Name - Phone"
+                value={formData.emergency_contact}
+                onChange={(e) => setFormData({ ...formData, emergency_contact: e.target.value })}
+                required
+              />
+
+              <div className="flex items-center justify-end gap-3 pt-3 border-t border-slate-800">
+                <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)}>
+                  Cancel
+                </Button>
+                <Button type="submit" variant="primary" isLoading={submitting}>
+                  {editingPatient ? 'Save Changes' : 'Register Patient'}
+                </Button>
+              </div>
+            </form>
+          </Card>
+        </div>
+      )}
+
+      {/* Delete Confirmation Modal */}
+      {deletingId && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+          <Card className="w-full max-w-sm p-6 text-center">
+            <ShieldAlert className="w-10 h-10 text-red-400 mx-auto mb-3" />
+            <h3 className="text-lg font-bold text-slate-100 mb-1">Confirm Soft Delete</h3>
+            <p className="text-xs text-slate-400 mb-6">
+              This patient record will be soft-deleted (`is_deleted = true`). You can preserve history in compliance with clinical policy.
+            </p>
+            <div className="flex justify-center gap-3">
+              <Button variant="outline" onClick={() => setDeletingId(null)}>
+                Cancel
+              </Button>
+              <Button variant="danger" onClick={handleDeleteConfirm}>
+                Delete Record
+              </Button>
+            </div>
+          </Card>
+        </div>
+      )}
+    </div>
+  );
+};

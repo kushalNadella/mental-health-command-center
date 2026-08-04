@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { checkHealth } from '../services/health.service';
-import { Activity, ShieldCheck, WifiOff, Menu } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { Activity, ShieldCheck, WifiOff, Menu, LogOut, User } from 'lucide-react';
 
 export const Navbar = ({ onToggleSidebar }) => {
   const [isConnected, setIsConnected] = useState(false);
-  const [loading, setLoading] = useState(true);
+  const [loadingHealth, setLoadingHealth] = useState(true);
+  const { user, isAuthenticated, logout } = useAuth();
 
   useEffect(() => {
     const verifyBackendConnection = async () => {
@@ -18,12 +20,11 @@ export const Navbar = ({ onToggleSidebar }) => {
       } catch (err) {
         setIsConnected(false);
       } finally {
-        setLoading(false);
+        setLoadingHealth(false);
       }
     };
 
     verifyBackendConnection();
-    // Poll health status every 30 seconds
     const interval = setInterval(verifyBackendConnection, 30000);
     return () => clearInterval(interval);
   }, []);
@@ -49,9 +50,9 @@ export const Navbar = ({ onToggleSidebar }) => {
       </div>
 
       <div className="flex items-center gap-4">
-        {/* Backend Connection Status Badge (Requirement 14) */}
+        {/* Backend Connection Status Badge */}
         <div className="flex items-center gap-2 bg-[#0b0f19] border border-slate-800 px-3 py-1.5 rounded-full">
-          {loading ? (
+          {loadingHealth ? (
             <div className="w-2 h-2 rounded-full bg-yellow-400 animate-ping" />
           ) : isConnected ? (
             <>
@@ -75,10 +76,26 @@ export const Navbar = ({ onToggleSidebar }) => {
           )}
         </div>
 
-        {/* Duty Status Indicator */}
-        <div className="hidden lg:flex items-center gap-2 text-xs text-slate-400 border-l border-slate-800 pl-4">
-          <span className="px-2 py-0.5 bg-slate-800 text-slate-300 rounded text-[11px] font-mono">SPRINT 1 FOUNDATION</span>
-        </div>
+        {/* Authenticated User Menu & Logout */}
+        {isAuthenticated && user ? (
+          <div className="flex items-center gap-3 border-l border-slate-800 pl-4">
+            <div className="hidden sm:flex flex-col text-right">
+              <span className="text-xs font-semibold text-slate-200">{user.name || user.email}</span>
+              <span className="text-[10px] font-mono text-blue-400 tracking-wide uppercase">
+                {user.role || 'OPERATOR'}
+              </span>
+            </div>
+
+            <button
+              onClick={logout}
+              className="p-2 text-slate-400 hover:text-red-400 hover:bg-red-500/10 border border-transparent hover:border-red-500/20 rounded-lg transition-all flex items-center gap-1.5 text-xs font-medium"
+              title="Sign Out"
+            >
+              <LogOut className="w-4 h-4" />
+              <span className="hidden md:inline">Logout</span>
+            </button>
+          </div>
+        ) : null}
       </div>
     </header>
   );

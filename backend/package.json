@@ -1,7 +1,7 @@
 {
   "name": "mental-health-command-center-backend",
   "version": "1.0.0",
-  "description": "Backend API for Mental Health Predictive Operations Command Center - Sprint 1 Foundation",
+  "description": "Backend API for Mental Health Predictive Operations Command Center - Sprint 2 Authentication",
   "main": "src/server.js",
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "dev": "node --watch src/server.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.112.0",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",

@@ -3,6 +3,9 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import healthRoutes from './modules/health/health.routes.js';
 import authRoutes from './modules/auth/auth.routes.js';
+import patientRoutes from './modules/patients/patient.routes.js';
+import doctorRoutes from './modules/doctors/doctor.routes.js';
+import appointmentRoutes from './modules/appointments/appointment.routes.js';
 import { errorHandler } from './shared/middleware/error.middleware.js';
 
 // Load environment variables
@@ -24,7 +27,10 @@ app.use(express.json());
 // API Routes
 app.use('/api', healthRoutes);
 app.use('/api/auth', authRoutes);
-app.use('/', authRoutes); // Root level fallback for direct /login and /register calls
+app.use('/api/patients', patientRoutes);
+app.use('/api/doctors', doctorRoutes);
+app.use('/api/appointments', appointmentRoutes);
+app.use('/', authRoutes); // Root level fallback for /login and /register
 
 // 404 Handler
 app.use((req, res) => {

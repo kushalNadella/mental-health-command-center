@@ -2,24 +2,29 @@ import React from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   LayoutDashboard,
+  Users,
+  Stethoscope,
+  Calendar,
   GitPullRequest,
   FileBarChart,
   Bell,
-  Users,
   Settings,
-  LogIn,
-  Activity,
   X
 } from 'lucide-react';
 
-const navItems = [
+const mainNavItems = [
   { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
+  { name: 'Patients', path: '/patients', icon: Users },
+  { name: 'Doctors', path: '/doctors', icon: Stethoscope },
+  { name: 'Appointments', path: '/appointments', icon: Calendar },
+];
+
+const secondaryNavItems = [
   { name: 'Workflow Queue', path: '/workflow-queue', icon: GitPullRequest },
   { name: 'Reports', path: '/reports', icon: FileBarChart },
   { name: 'Notifications', path: '/notifications', icon: Bell },
   { name: 'User Management', path: '/user-management', icon: Users },
   { name: 'Settings', path: '/settings', icon: Settings },
-  { name: 'Login Page', path: '/login', icon: LogIn },
 ];
 
 export const Sidebar = ({ isOpen, onClose }) => {
@@ -54,30 +59,62 @@ export const Sidebar = ({ isOpen, onClose }) => {
           </div>
 
           {/* Navigation Links */}
-          <nav className="p-4 space-y-1">
-            <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
-              OPERATIONS
-            </p>
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              return (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  onClick={onClose}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
-                      isActive
-                        ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
-                        : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
-                    }`
-                  }
-                >
-                  <Icon className="w-4 h-4" />
-                  <span>{item.name}</span>
-                </NavLink>
-              );
-            })}
+          <nav className="p-4 space-y-6 overflow-y-auto max-h-[calc(100vh-140px)]">
+            <div>
+              <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                CLINICAL DATA & CRUD
+              </p>
+              <div className="space-y-1">
+                {mainNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                          isActive
+                            ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        }`
+                      }
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.name}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div>
+              <p className="px-3 text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-2">
+                SYSTEM OPERATIONS
+              </p>
+              <div className="space-y-1">
+                {secondaryNavItems.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <NavLink
+                      key={item.path}
+                      to={item.path}
+                      onClick={onClose}
+                      className={({ isActive }) =>
+                        `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-150 ${
+                          isActive
+                            ? 'bg-blue-600/10 text-blue-400 border border-blue-500/20 shadow-sm'
+                            : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                        }`
+                      }
+                    >
+                      <Icon className="w-4 h-4" />
+                      <span>{item.name}</span>
+                    </NavLink>
+                  );
+                })}
+              </div>
+            </div>
           </nav>
         </div>
 
@@ -90,7 +127,7 @@ export const Sidebar = ({ isOpen, onClose }) => {
             </div>
             <div className="flex items-center justify-between text-xs text-slate-400 mt-1">
               <span>Sprint</span>
-              <span className="text-blue-400 font-mono">1 Foundation</span>
+              <span className="text-blue-400 font-mono">3 Database CRUD</span>
             </div>
           </div>
         </div>
