@@ -12,6 +12,7 @@ import carePlanRoutes from './modules/carePlans/routes.js';
 import prescriptionRoutes from './modules/prescriptions/routes.js';
 import followUpRoutes from './modules/followUps/routes.js';
 import workflowRoutes from './modules/workflow/workflow.routes.js';
+import predictionRoutes from './modules/prediction/prediction.routes.js';
 import { errorHandler } from './shared/middleware/error.middleware.js';
 
 dotenv.config();
@@ -40,6 +41,7 @@ app.use('/api/care-plans', carePlanRoutes);
 app.use('/api/prescriptions', prescriptionRoutes);
 app.use('/api/follow-ups', followUpRoutes);
 app.use('/api/workflow', workflowRoutes);
+app.use('/api/prediction', predictionRoutes);
 app.use('/', authRoutes);
 
 // 404 Handler

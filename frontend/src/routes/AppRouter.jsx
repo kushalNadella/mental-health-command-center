@@ -17,6 +17,11 @@ import { WorkflowDashboard } from '../pages/WorkflowDashboard';
 import { PatientProfile } from '../pages/PatientProfile';
 import { PatientTimeline } from '../pages/PatientTimeline';
 import { ConsultationSummary } from '../pages/ConsultationSummary';
+import { PredictionDashboard } from '../pages/PredictionDashboard';
+import { PredictNoShow } from '../pages/PredictNoShow';
+import { TrainModel } from '../pages/TrainModel';
+import { PredictionHistory } from '../pages/PredictionHistory';
+import { ModelInfo } from '../pages/ModelInfo';
 import { WorkflowQueue } from '../pages/WorkflowQueue';
 import { Reports } from '../pages/Reports';
 import { Notifications } from '../pages/Notifications';
@@ -41,8 +46,13 @@ export const AppRouter = () => {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/workflow-dashboard" replace />} />
+            <Route index element={<Navigate to="/prediction-dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="prediction-dashboard" element={<PredictionDashboard />} />
+            <Route path="predict" element={<PredictNoShow />} />
+            <Route path="train-model" element={<TrainModel />} />
+            <Route path="prediction-history" element={<PredictionHistory />} />
+            <Route path="model-info" element={<ModelInfo />} />
             <Route path="workflow-dashboard" element={<WorkflowDashboard />} />
             <Route path="patient-profile" element={<PatientProfile />} />
             <Route path="patient-timeline" element={<PatientTimeline />} />

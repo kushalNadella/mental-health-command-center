@@ -1,0 +1,73 @@
+{
+  "status": "success",
+  "algorithm": "Tuned Random Forest Classifier",
+  "dataset": "healthcare_noshows.csv",
+  "total_samples": 106987,
+  "train_samples": 85589,
+  "test_samples": 21398,
+  "hyperparameters": {
+    "criterion": "gini",
+    "max_depth": 10,
+    "min_samples_split": 2,
+    "n_estimators": 100,
+    "random_state": 42
+  },
+  "metrics": {
+    "accuracy": 0.7978,
+    "precision": 0.6923,
+    "recall": 0.0042,
+    "f1_score": 0.0083,
+    "roc_auc": 0.7308,
+    "confusion_matrix": {
+      "true_negative": 17054,
+      "false_positive": 8,
+      "false_negative": 4318,
+      "true_positive": 18
+    }
+  },
+  "top_feature_importances": [
+    {
+      "feature": "waiting_days",
+      "importance": 0.6671
+    },
+    {
+      "feature": "age",
+      "importance": 0.1614
+    },
+    {
+      "feature": "sms_reminder",
+      "importance": 0.0672
+    },
+    {
+      "feature": "hypertension",
+      "importance": 0.0146
+    },
+    {
+      "feature": "scholarship",
+      "importance": 0.0141
+    },
+    {
+      "feature": "alcoholism",
+      "importance": 0.0115
+    },
+    {
+      "feature": "diabetes",
+      "importance": 0.009
+    },
+    {
+      "feature": "handcap",
+      "importance": 0.0088
+    },
+    {
+      "feature": "appointment_day_Mon",
+      "importance": 0.0075
+    },
+    {
+      "feature": "gender_F",
+      "importance": 0.007
+    }
+  ],
+  "model_path": "C:\\Users\\kusha\\OneDrive\\Desktop\\mental-health-command-center\\backend\\ml\\models\\model.joblib",
+  "preprocessor_path": "C:\\Users\\kusha\\OneDrive\\Desktop\\mental-health-command-center\\backend\\ml\\models\\preprocessor.joblib",
+  "trained_at": "2026-08-04T15:45:31.249280"
+}
