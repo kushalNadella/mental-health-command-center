@@ -13,6 +13,10 @@ import { ClinicalNotes } from '../pages/ClinicalNotes';
 import { CarePlans } from '../pages/CarePlans';
 import { Prescriptions } from '../pages/Prescriptions';
 import { FollowUps } from '../pages/FollowUps';
+import { WorkflowDashboard } from '../pages/WorkflowDashboard';
+import { PatientProfile } from '../pages/PatientProfile';
+import { PatientTimeline } from '../pages/PatientTimeline';
+import { ConsultationSummary } from '../pages/ConsultationSummary';
 import { WorkflowQueue } from '../pages/WorkflowQueue';
 import { Reports } from '../pages/Reports';
 import { Notifications } from '../pages/Notifications';
@@ -37,8 +41,13 @@ export const AppRouter = () => {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dashboard" replace />} />
+            <Route index element={<Navigate to="/workflow-dashboard" replace />} />
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="workflow-dashboard" element={<WorkflowDashboard />} />
+            <Route path="patient-profile" element={<PatientProfile />} />
+            <Route path="patient-timeline" element={<PatientTimeline />} />
+            <Route path="consultation-summary" element={<ConsultationSummary />} />
+            <Route path="consultation-summary/:appointmentId" element={<ConsultationSummary />} />
             <Route path="patients" element={<Patients />} />
             <Route path="doctors" element={<Doctors />} />
             <Route path="appointments" element={<Appointments />} />

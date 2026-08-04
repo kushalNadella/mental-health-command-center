@@ -11,15 +11,14 @@ import clinicalNotesRoutes from './modules/clinicalNotes/routes.js';
 import carePlanRoutes from './modules/carePlans/routes.js';
 import prescriptionRoutes from './modules/prescriptions/routes.js';
 import followUpRoutes from './modules/followUps/routes.js';
+import workflowRoutes from './modules/workflow/workflow.routes.js';
 import { errorHandler } from './shared/middleware/error.middleware.js';
 
-// Load environment variables
 dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// CORS configuration
 const corsOptions = {
   origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   credentials: true,
@@ -40,7 +39,8 @@ app.use('/api/clinical-notes', clinicalNotesRoutes);
 app.use('/api/care-plans', carePlanRoutes);
 app.use('/api/prescriptions', prescriptionRoutes);
 app.use('/api/follow-ups', followUpRoutes);
-app.use('/', authRoutes); // Fallback for /login and /register
+app.use('/api/workflow', workflowRoutes);
+app.use('/', authRoutes);
 
 // 404 Handler
 app.use((req, res) => {
