@@ -52,13 +52,13 @@ export const Login = () => {
 
   return (
     <div className="min-h-[85vh] flex items-center justify-center p-4">
-      <Card className="w-full max-w-md p-8 border-slate-800 bg-[#131b2e]/95 shadow-2xl backdrop-blur-xl">
+      <Card className="w-full max-w-md p-8 border-[#334155] bg-[#1E293B] shadow-2xl">
         <div className="text-center mb-8">
-          <div className="inline-flex p-3 bg-blue-600/10 border border-blue-500/20 rounded-xl mb-3 text-blue-400">
+          <div className="inline-flex p-3 bg-blue-600/20 border border-blue-500/30 rounded-xl mb-3 text-blue-400">
             <Activity className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-100">Console Authentication</h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <h2 className="text-2xl font-bold text-[#F8FAFC]">Console Authentication</h2>
+          <p className="text-xs text-[#CBD5E1] mt-1">
             Mental Health Predictive Operations Command Center
           </p>
         </div>
@@ -103,8 +103,8 @@ export const Login = () => {
           </Button>
         </form>
 
-        <div className="mt-6 pt-6 border-t border-slate-800 text-center">
-          <p className="text-xs text-slate-500">
+        <div className="mt-6 pt-6 border-t border-[#334155] text-center">
+          <p className="text-xs text-slate-400">
             Sprint 2 Supabase Authentication Module &bull; Protected Access Only
           </p>
         </div>

@@ -1,308 +1,254 @@
 # 🧠 Mental Health Predictive Operations Command Center
 
-> An AI-powered Mental Health Operations Platform that streamlines patient management, clinical workflows, appointment scheduling, AI-powered appointment no-show prediction, and operational intelligence using Machine Learning and Google Gemini AI.
+> An AI-powered Mental Health Operations Platform that streamlines patient management, clinical workflows, hospital operations, appointment no-show prediction, business intelligence, and executive reporting using Machine Learning and Google Gemini AI.
 
-![Status](https://img.shields.io/badge/Status-Active-success)
-![Sprint](https://img.shields.io/badge/Sprint-5B-blue)
-![License](https://img.shields.io/badge/License-MIT-green)
-![React](https://img.shields.io/badge/Frontend-React%20+%20Vite-61DAFB)
-![Express](https://img.shields.io/badge/Backend-Express.js-000000)
-![Supabase](https://img.shields.io/badge/Database-Supabase-3ECF8E)
-![Python](https://img.shields.io/badge/ML-Python-blue)
-![RandomForest](https://img.shields.io/badge/Model-Random%20Forest-success)
-![Gemini](https://img.shields.io/badge/AI-Google%20Gemini-orange)
+![Version](https://img.shields.io/badge/Version-1.0.0-success)
+![Status](https://img.shields.io/badge/Status-Production%20Ready-success)
+![Frontend](https://img.shields.io/badge/Frontend-React%20+%20Vite-61DAFB)
+![Backend](https://img.shields.io/badge/Backend-Express.js-black)
+![Database](https://img.shields.io/badge/Database-Supabase-3ECF8E)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Random%20Forest-blue)
+![AI](https://img.shields.io/badge/AI-Google%20Gemini-orange)
+![Python](https://img.shields.io/badge/Python-3.11-yellow)
 
 ---
 
 # 📌 Overview
 
-The **Mental Health Predictive Operations Command Center** is a production-ready healthcare platform designed to improve operational efficiency for hospitals and mental health organizations.
+The **Mental Health Predictive Operations Command Center** is a full-stack healthcare management platform that combines clinical workflow management, operational analytics, machine learning, and Generative AI into a unified enterprise dashboard.
 
-The application enables healthcare professionals to manage patients, doctors, appointments, clinical consultations, workflow tracking, AI-powered appointment no-show prediction, and operational analytics from a unified dashboard.
+The system enables hospitals and mental healthcare organizations to manage patients, doctors, appointments, clinical consultations, workflow tracking, predictive operations, AI-assisted analytics, executive reporting, and production monitoring through a modern web application.
 
-The project follows a **Feature-Based Modular Architecture** using **React, Express.js, Supabase PostgreSQL, Python Machine Learning, and Google Gemini AI**.
-
-Sprint **5A** introduced the AI Prediction Engine powered by a **Random Forest Classifier** trained on a real-world healthcare appointment dataset.
-
-Sprint **5B** extends the platform with **AI Analytics & Operational Intelligence**, transforming prediction history into executive dashboards, risk analytics, printable reports, trend analysis, and AI-generated operational recommendations.
+Unlike traditional hospital management systems, this platform integrates a **Random Forest Machine Learning model** with **Google Gemini AI** to provide appointment no-show prediction, operational recommendations, analytics, and executive decision support.
 
 ---
 
-# 🚀 Project Highlights
+# 🎯 Project Objectives
 
-- ✅ Feature-Based Clean Architecture
-- ✅ React + Vite Frontend
-- ✅ Express.js REST API
-- ✅ Supabase PostgreSQL Database
-- ✅ JWT Authentication
-- ✅ Patient Management
-- ✅ Doctor Management
-- ✅ Appointment Management
-- ✅ Clinical Consultation Workflow
-- ✅ Patient Timeline & Workflow Dashboard
-- ✅ Printable Consultation Reports
-- ✅ AI Prediction Engine
-- ✅ Random Forest Machine Learning
-- ✅ Google Gemini AI Integration
-- ✅ AI Analytics Dashboard
-- ✅ Risk Analytics
-- ✅ AI Operational Intelligence
-- ✅ Prediction Reports
+The platform is designed to:
+
+- Digitize mental healthcare operations.
+- Simplify patient and doctor management.
+- Streamline appointment scheduling.
+- Manage complete clinical consultation workflows.
+- Predict appointment no-show risks using Machine Learning.
+- Generate AI-assisted operational insights.
+- Provide executive dashboards and business intelligence.
+- Deliver production-ready monitoring and reporting capabilities.
 
 ---
 
-# ✨ Features
+# 🚀 Key Features
 
-## ✅ Sprint 1 – Project Foundation
+## 🔐 Authentication
 
-- Feature-Based Backend Architecture
-- React + Vite Frontend
-- Tailwind CSS UI
-- REST API Foundation
-- Responsive Dashboard
-- Modular Routing
-
----
-
-## ✅ Sprint 2 – Authentication
-
-- Supabase Authentication
+- Secure Login
 - JWT Authentication
+- Supabase Authentication
 - Protected Routes
-- Login / Logout
-- Session Persistence
-- User Profile
-- Secure REST APIs
+- User Session Management
 
 ---
 
-## ✅ Sprint 3 – Database & CRUD Operations
+## 👤 Patient Management
 
-### 👤 Patient Management
-
-- Register Patient
-- Update Patient
+- Add Patients
+- Update Patient Information
 - Search Patients
-- Pagination
 - Soft Delete
-
-### 👨‍⚕️ Doctor Management
-
-- Register Doctor
-- Update Doctor
-- Search Doctors
-- Doctor Availability
-- Soft Delete
-
-### 📅 Appointment Management
-
-- Create Appointment
-- Update Appointment
-- Cancel Appointment
-- Appointment Conflict Prevention
-- Appointment Status Tracking
+- Patient Profiles
 
 ---
 
-## ✅ Sprint 4A – Clinical Consultation
+## 👨‍⚕️ Doctor Management
 
-### Clinical Assessment
+- Doctor Registration
+- Doctor Availability
+- Update Doctor Details
+- Search Doctors
+
+---
+
+## 📅 Appointment Management
+
+- Schedule Appointments
+- Update Appointments
+- Cancel Appointments
+- Appointment Status Tracking
+- Conflict Detection
+
+---
+
+## 🩺 Clinical Consultation
 
 - Mental Health Assessments
 - Clinical Notes
 - Care Plans
 - Prescriptions
-- Follow-up Management
+- Follow-Up Management
 
 ---
 
-## ✅ Sprint 4B – Clinical Workflow
+## 📊 Clinical Workflow
 
-### Workflow Dashboard
-
-- Clinical Statistics
-- Workflow KPIs
-- Recent Clinical Activities
-
-### Patient Timeline
-
-- Complete Medical Journey
-- Timeline Filters
-- Status Tracking
-
-### Patient Profile
-
-- Patient Demographics
-- Expandable Consultation History
-- Linked Clinical Records
-
-### Consultation Summary
-
-- Unified Consultation Report
-- Browser Print Support
-- Workflow Progress Tracker
+- Workflow Dashboard
+- Patient Timeline
+- Consultation Summary
+- Workflow Progress Tracking
+- Patient Clinical Profile
 
 ---
 
-## ✅ Sprint 5A – AI Predictive Operations Engine
+## 🤖 AI Predictive Operations
 
-### 🤖 Machine Learning
-
-- Random Forest Classifier
-- Healthcare No-Show Prediction
+- Appointment No-Show Prediction
+- Random Forest Machine Learning
 - Model Training
 - Prediction History
-- Feature Importance Analysis
-- Model Metadata
-
-### 🧠 Google Gemini AI
-
-- AI Risk Explanation
-- Operational Recommendations
-- Natural Language Prediction Summary
-- Preventive Suggestions
-
-### 📊 Prediction Module
-
-- Prediction Dashboard
-- Train ML Model
-- Run Prediction
-- Prediction History
 - Model Information
+- Feature Importance Analysis
 
 ---
 
-## ✅ Sprint 5B – AI Analytics & Operational Intelligence
+## 🧠 Google Gemini AI
 
-### 📊 Analytics Dashboard
-
-- Executive KPI Cards
-- Prediction Activity Feed
-- Average Risk Monitoring
-- Model Accuracy Monitoring
-
-### 📈 Risk Analytics
-
-- Risk Distribution
-- Daily Prediction Trends
-- Weekly Prediction Trends
-- Monthly Prediction Trends
-- Feature Importance Rankings
-
-### 🤖 AI Operational Intelligence
-
-- Executive Summary
-- High-Risk Cohort Analysis
-- Reminder Strategy
-- Scheduling Recommendations
+- AI Prediction Explanation
+- Executive Summaries
+- Risk Analysis
 - Operational Recommendations
+- Scheduling Recommendations
+- Reminder Strategies
 
-### 📄 Prediction Report
+---
 
-- Printable Executive Report
-- Risk Statistics
-- Prediction Summary
-- Model Information
-- AI Operational Summary
+## 📈 AI Analytics
+
+- Analytics Dashboard
+- Risk Analytics
+- Trend Analysis
+- Operational Intelligence
+- Prediction Reports
+
+---
+
+## 📊 Business Intelligence
+
+- Executive Dashboard
+- Clinical Reports
+- Operations Reports
+- Executive Reports
+- Printable Reports
+
+---
+
+## ⚙️ Production Monitoring
+
+- System Health Monitoring
+- Backend Status
+- Database Status
+- Machine Learning Status
+- Gemini AI Status
+- Settings Dashboard
 
 ---
 
 # 🏗️ System Architecture
 
 ```text
-React + Vite Frontend
-        │
-        ▼
-Express REST API
-        │
-        ▼
-Authentication Layer
-        │
-        ▼
-Business Logic Layer
-        │
- ┌──────────────┴──────────────┐
- ▼                             ▼
-Supabase PostgreSQL      Python ML Engine
-Database                 (Random Forest)
-                               │
-                               ▼
-                     Prediction Engine
-                               │
-                               ▼
-                     Google Gemini AI
-                               │
-                               ▼
-                 AI Analytics Engine
-                               │
-                               ▼
-         Operational Intelligence Dashboard
+                    React + Vite Frontend
+                            │
+                            ▼
+                  Express REST API Server
+                            │
+      ┌─────────────────────┼──────────────────────┐
+      ▼                     ▼                      ▼
+ Authentication      Business Logic         Reporting Engine
+      │                     │                      │
+      └──────────────┬──────┴──────────────┬───────┘
+                     ▼                     ▼
+            Supabase PostgreSQL      Python ML Engine
+                                           │
+                                           ▼
+                              Random Forest Classifier
+                                           │
+                                           ▼
+                                 Google Gemini AI
+                                           │
+                                           ▼
+                    AI Analytics & Executive Intelligence
 ```
 
 ---
 
-# 🗂️ Project Structure
+# 🏥 Major Modules
 
-```text
-mental-health-command-center
-│
-├── backend
-│   ├── ml
-│   │   ├── dataset
-│   │   ├── models
-│   │   ├── train_model.py
-│   │   └── predict.py
-│   │
-│   ├── src
-│   │   ├── config
-│   │   ├── middleware
-│   │   ├── routes
-│   │   ├── utils
-│   │   └── modules
-│   │       ├── auth
-│   │       ├── patients
-│   │       ├── doctors
-│   │       ├── appointments
-│   │       ├── assessments
-│   │       ├── clinicalNotes
-│   │       ├── carePlans
-│   │       ├── prescriptions
-│   │       ├── followUps
-│   │       ├── workflow
-│   │       ├── prediction
-│   │       └── analytics
-│
-├── frontend
-│   └── src
-│       ├── components
-│       ├── context
-│       ├── layouts
-│       ├── pages
-│       ├── routes
-│       └── services
-│
-└── README.md
-```
+The application consists of the following enterprise modules:
 
----
+### Authentication
 
-# 🗄️ Database Design
+- Login
+- Logout
+- Protected Routes
 
-## Core Tables
+### Patient Management
 
-- Users
-- Patients
-- Doctors
-- Appointments
+- CRUD Operations
+- Search
+- Profile Management
+
+### Doctor Management
+
+- Doctor Registration
+- Availability Management
+
+### Appointment Management
+
+- Scheduling
+- Conflict Detection
+- Status Tracking
+
+### Clinical Consultation
+
 - Assessments
 - Clinical Notes
 - Care Plans
 - Prescriptions
-- Follow-ups
+- Follow-Ups
+
+### Clinical Workflow
+
+- Workflow Dashboard
+- Timeline
+- Consultation Summary
+
+### AI Prediction
+
+- Random Forest Classifier
+- Model Training
+- Prediction Engine
+
+### AI Analytics
+
+- Analytics Dashboard
+- Risk Analytics
+- AI Insights
+- Prediction Reports
+
+### Business Intelligence
+
+- Executive Reports
+- Clinical Reports
+- Operations Reports
+
+### Production Monitoring
+
+- System Status
+- Settings
+- Health Monitoring
 
 ---
 
-# 🛠️ Technology Stack
+# 💻 Technology Stack
 
 ## Frontend
 
@@ -312,14 +258,20 @@ mental-health-command-center
 - React Router
 - Axios
 
+---
+
 ## Backend
 
 - Node.js
 - Express.js
 
+---
+
 ## Database
 
 - Supabase PostgreSQL
+
+---
 
 ## Machine Learning
 
@@ -328,107 +280,191 @@ mental-health-command-center
 - Random Forest Classifier
 - Joblib
 
+---
+
 ## Artificial Intelligence
 
 - Google Gemini API
 
-## Authentication
+---
 
-- Supabase Auth
+## Security
+
 - JWT Authentication
+- Helmet
+- Express Rate Limiter
+- CORS
+- Compression
+- Environment Validation
 
 ---
 
-# 🔐 Security Features
+# 📊 Project Statistics
 
-- JWT Authentication
-- Protected Routes
-- Input Validation
-- Secure REST APIs
-- Soft Delete Strategy
-- Supabase Authentication
+| Category | Details |
+|----------|---------|
+| Version | 1.0.0 |
+| Architecture | Feature-Based Clean Architecture |
+| Frontend | React + Vite |
+| Backend | Express.js |
+| Database | Supabase PostgreSQL |
+| ML Model | Random Forest |
+| AI | Google Gemini |
+| Dataset | Healthcare No-Shows Dataset |
+| Dataset Size | 106,987 Records |
+| Prediction Accuracy | 79.78% |
+| Status | Production Ready |
+# 📁 Project Structure
+
+```text
+mental-health-command-center/
+│
+├── backend/
+│   ├── ml/
+│   │   ├── dataset/
+│   │   │   └── healthcare_noshows.csv
+│   │   ├── models/
+│   │   │   ├── model.joblib
+│   │   │   ├── preprocessor.joblib
+│   │   │   └── model_metadata.json
+│   │   ├── train_model.py
+│   │   ├── predict.py
+│   │   └── benchmark_models.py
+│   │
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/
+│   │   ├── routes/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   └── modules/
+│   │       ├── auth/
+│   │       ├── patients/
+│   │       ├── doctors/
+│   │       ├── appointments/
+│   │       ├── assessments/
+│   │       ├── clinicalNotes/
+│   │       ├── carePlans/
+│   │       ├── prescriptions/
+│   │       ├── followUps/
+│   │       ├── workflow/
+│   │       ├── prediction/
+│   │       ├── analytics/
+│   │       └── reports/
+│
+├── frontend/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── context/
+│       ├── hooks/
+│       ├── layouts/
+│       ├── pages/
+│       ├── routes/
+│       ├── services/
+│       └── utils/
+│
+├── deployment_guide.md
+├── production_checklist.md
+├── env_variables.md
+└── README.md
+```
 
 ---
 
-# 🚀 Installation
+# ⚙️ Installation
 
 ## Clone Repository
 
 ```bash
 git clone https://github.com/kushalNadella/mental-health-command-center.git
-```
 
-## Backend
-
-```bash
-cd backend
-npm install
-npm run dev
-```
-
-## Frontend
-
-```bash
-cd frontend
-npm install
-npm run dev
+cd mental-health-command-center
 ```
 
 ---
 
-# 🌐 REST API Endpoints
+# 📦 Backend Setup
 
-## Authentication
+```bash
+cd backend
 
-- POST /api/auth/login
-- POST /api/auth/logout
-- GET /api/auth/me
+npm install
+```
 
-## Patients
+Run backend
 
-- GET /api/patients
-- POST /api/patients
-- PUT /api/patients/:id
-- DELETE /api/patients/:id
+```bash
+npm run dev
+```
 
-## Doctors
+Backend URL
 
-- GET /api/doctors
-- POST /api/doctors
-- PUT /api/doctors/:id
-- DELETE /api/doctors/:id
+```
+http://localhost:5000
+```
 
-## Appointments
+---
 
-- GET /api/appointments
-- POST /api/appointments
-- PUT /api/appointments/:id
-- DELETE /api/appointments/:id
+# 💻 Frontend Setup
 
-## Clinical Workflow
+```bash
+cd frontend
 
-- GET /api/workflow/dashboard
-- GET /api/workflow/patient/:patientId
-- GET /api/workflow/timeline/:patientId
-- GET /api/workflow/summary/:appointmentId
-- GET /api/workflow/progress/:appointmentId
+npm install
+```
 
-## AI Prediction
+Run frontend
 
-- POST /api/prediction/train
-- POST /api/prediction/predict
-- GET /api/prediction/history
-- GET /api/prediction/model-info
+```bash
+npm run dev
+```
 
-## AI Analytics
+Frontend URL
 
-- GET /api/analytics/dashboard
-- GET /api/analytics/risk-distribution
-- GET /api/analytics/trends
-- GET /api/analytics/insights
-- GET /api/analytics/report
+```
+http://localhost:5173
+```
 
-# ⚙️ Environment Variables
+---
+
+# 🐍 Machine Learning Setup
+
+Install Python packages
+
+```bash
+pip install pandas
+
+pip install numpy
+
+pip install scikit-learn
+
+pip install joblib
+
+pip install google-generativeai
+```
+
+Train the production model
+
+```bash
+python backend/ml/train_model.py
+```
+
+Model artifacts generated
+
+```
+backend/ml/models/
+
+model.joblib
+
+preprocessor.joblib
+
+model_metadata.json
+```
+
+---
+
+# 🔑 Environment Variables
 
 ## Backend (.env)
 
@@ -454,195 +490,152 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 ---
 
-# 📸 Application Screenshots
+# ▶️ Running the Complete Application
 
-## 🔐 Login
+## Terminal 1
 
-![Login](image-5.png)
+Backend
 
----
+```bash
+cd backend
 
-## 📊 Dashboard
-
-![Dashboard](image.png)
-
----
-
-## 👤 Patient Management
-
-![Patient Management](image-2.png)
+npm run dev
+```
 
 ---
 
-## 👨‍⚕️ Doctor Management
+## Terminal 2
 
-![Doctor Management](image-3.png)
+Frontend
 
----
+```bash
+cd frontend
 
-## 📅 Appointment Management
-
-![Appointment Management](image-4.png)
-
----
-
-## 🩺 Assessments
-
-![Assessments](image-13.png)
+npm run dev
+```
 
 ---
 
-## 📝 Clinical Notes
+## Verify Backend Health
 
-![Clinical Notes](image-14.png)
+```
+GET
 
----
+http://localhost:5000/api/health
+```
 
-## 📋 Care Plans
+Expected Response
 
-![Care Plans](image-15.png)
-
----
-
-## 💊 Prescriptions
-
-![Prescriptions](image-16.png)
-
----
-
-## 📅 Follow-Ups
-
-![FollowUps](image-17.png)
-
----
-
-## 📊 Workflow Dashboard
-
-![Workflow Dashboard](image-18.png)
+```json
+{
+    "status":"healthy",
+    "server":"online",
+    "database":"connected",
+    "ml_model":"loaded",
+    "gemini":"configured",
+    "version":"1.0.0"
+}
+```
 
 ---
 
-## 👤 Patient Profile
+# 🤖 Machine Learning Pipeline
 
-![Patient Profile](image-19.png)
+The AI Predictive Operations Engine is built using a production-trained **Random Forest Classifier**.
 
----
-
-## 🕒 Patient Timeline
-
-![Patient Timeline](image-20.png)
-
----
-
-## 📄 Consultation Summary
-
-![Consultation Summary](image-21.png)
-
----
-
-## 🤖 Prediction Dashboard
-
-![Prediction Dashboard](image-22.png)
-
----
-
-## 🧠 Train Machine Learning Model
-
-![Train Model](image-23.png)
-
----
-
-## 📈 Prediction Result
-
-![Prediction Result](image-24.png)
-
----
-
-## 📚 Prediction History
-
-![Prediction History](image-25.png)
-
----
-
-## 📊 Model Information
-
-![Model Information](image-26.png)
-
----
-
-## 📊 AI Analytics Dashboard
-
-![Analytics Dashboard](image-27.png)
-
----
-
-## 📈 Risk Analytics
-
-![Risk Analytics](image-28.png)
-
----
-
-## 🤖 AI Operational Insights
-
-![AI Insights](image-29.png)
-
----
-
-## 📄 Prediction Report
-
-![Prediction Report](image-30.png)
-
----
-
-# 🤖 Sprint 5A – AI Predictive Operations Engine
-
-## Machine Learning Dataset
-
-**Dataset**
+### Dataset
 
 Healthcare No-Shows Dataset
 
-**Total Records**
+- 106,987 Appointment Records
+- Real-world Healthcare Dataset
+- Binary Classification
 
-106,987
+Target Variable
 
-**Prediction Problem**
-
-Hospital Appointment No-Show Prediction
-
-**Target**
-
+```
 Showed_up
+```
 
 ---
 
-## Production Machine Learning Model
+## Preprocessing Pipeline
 
-- Random Forest Classifier
-- Tuned Hyperparameters
-- Python + Scikit-learn
-- Joblib Serialization
-- Feature Engineering
-- One-Hot Encoding
-- Median & Mode Imputation
+✔ Missing Value Handling
+
+✔ Feature Engineering
+
+✔ One-Hot Encoding
+
+✔ Train/Test Split (80/20)
+
+✔ Feature Transformation
+
+✔ Model Serialization
 
 ---
 
-## Model Pipeline
+## Production Model
 
-Healthcare Dataset
+Algorithm
 
-↓
-
-Data Cleaning
-
-↓
-
-Feature Engineering
-
-↓
-
+```
 Random Forest Classifier
+```
+
+Hyperparameters
+
+```
+criterion = gini
+
+max_depth = 10
+
+min_samples_split = 2
+
+n_estimators = 100
+
+random_state = 42
+```
+
+---
+
+## Model Performance
+
+| Metric | Value |
+|---------|-------|
+| Accuracy | 79.78% |
+| ROC-AUC | 73.08% |
+| Dataset | Healthcare No-Shows |
+| Records | 106,987 |
+| Model | Random Forest |
+
+---
+
+# 🧠 Google Gemini AI Integration
+
+Google Gemini acts as an **Operational Decision Support System**.
+
+Gemini does **NOT** replace the Machine Learning model.
+
+Instead, it enhances predictions by generating:
+
+- Executive Summaries
+- Operational Insights
+- Risk Interpretation
+- Scheduling Recommendations
+- Reminder Strategies
+- Hospital Decision Support
+
+---
+
+## AI Workflow
+
+```
+Patient Data
+
+↓
+
+Random Forest Prediction
 
 ↓
 
@@ -654,329 +647,699 @@ Google Gemini AI
 
 ↓
 
+Natural Language Explanation
+
+↓
+
 Operational Recommendation
 
----
+↓
 
-## AI Prediction Features
-
-- Train Machine Learning Model
-- Run Prediction
-- Risk Classification
-- Prediction History
-- Model Information
-- Feature Importance
-- AI Explanation
-- Preventive Recommendations
+Executive Dashboard
+```
 
 ---
 
-# 🤖 Sprint 5B – AI Analytics & Operational Intelligence
+# 🔄 Complete Application Workflow
 
-Sprint 5B extends the prediction engine by transforming prediction history into actionable operational intelligence for healthcare administrators.
+```
+Authentication
 
----
+↓
 
-## 📊 Analytics Dashboard
+Dashboard
 
-Provides executive KPIs including:
+↓
 
-- Total Predictions
-- High Risk Patients
-- Medium Risk Patients
-- Low Risk Patients
-- Average No-Show Probability
-- Model Accuracy
-- Recent Prediction Activity
+Patient Registration
 
----
+↓
 
-## 📈 Risk Analytics
+Doctor Registration
 
-Interactive analytics including:
+↓
 
-- Risk Distribution
-- Daily Prediction Trends
-- Weekly Prediction Trends
-- Monthly Prediction Trends
-- Feature Importance Rankings
+Appointment Scheduling
 
----
+↓
 
-## 🤖 AI Operational Intelligence
+Clinical Consultation
 
-Powered by Google Gemini AI.
+↓
 
-Generates:
+Workflow Tracking
 
-- Executive Summary
-- High Risk Cohort Analysis
-- Reminder Strategy
-- Scheduling Recommendations
-- Operational Recommendations
+↓
 
----
+Machine Learning Prediction
 
-## 📄 Prediction Report
+↓
 
-Provides printable reports containing:
+AI Analytics
 
-- Prediction Statistics
-- Model Information
-- Risk Distribution
-- Feature Importance
-- AI Insights
-- Executive Summary
+↓
 
-Supports browser printing.
+Business Intelligence
+
+↓
+
+Executive Reports
+
+↓
+
+Production Monitoring
+```
 
 ---
 
-# 📈 Machine Learning Performance
+# 🏥 Production Features
 
-| Metric | Value |
-|---------|-------|
-| Dataset | Healthcare No-Shows |
-| Total Records | 106,987 |
-| Training Split | 80% |
-| Testing Split | 20% |
-| Production Model | Random Forest |
-| Accuracy | 79.78% |
-| ROC-AUC | 73.08% |
+The application includes enterprise-ready capabilities:
 
----
-
-## Top Feature Importance
-
-1. Waiting Days (Date.diff)
-
-2. Age
-
-3. SMS Reminder
-
-4. Hypertension
-
-5. Scholarship
+- Secure Authentication
+- Clinical Workflow Management
+- AI Prediction Engine
+- AI Analytics
+- Executive Reporting
+- Health Monitoring
+- Production Settings
+- Error Handling
+- Security Middleware
+- Deployment Documentation
 
 ---
 
-## AI Stack
+# 🌐 REST API Documentation
 
-### Machine Learning
+## Authentication
 
-- Python
-- Scikit-learn
-- Random Forest
-- Joblib
-
-### Artificial Intelligence
-
-- Google Gemini API
-
-### Backend
-
-- Express.js REST APIs
-
-### Database
-
-- Supabase PostgreSQL
-
-### Frontend
-
-- React + Vite
-- Tailwind CSS 
-
-# 🛣️ Project Roadmap
-
-## ✅ Sprint 1 – Project Foundation
-
-- Feature-Based Architecture
-- React + Vite Setup
-- Express Backend
-- REST API Foundation
-- Tailwind CSS
-- Responsive Dashboard
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| POST | `/api/auth/login` | User Login |
+| POST | `/api/auth/logout` | User Logout |
+| GET | `/api/auth/me` | Current User |
 
 ---
 
-## ✅ Sprint 2 – Authentication
+## Patients
 
-- Supabase Authentication
-- JWT Authentication
-- Protected Routes
-- Login & Logout
-- User Session Management
-
----
-
-## ✅ Sprint 3 – Database & CRUD
-
-- Patient Management
-- Doctor Management
-- Appointment Management
-- Search & Pagination
-- Appointment Conflict Validation
+| Method | Endpoint |
+|---------|----------|
+| GET | `/api/patients` |
+| POST | `/api/patients` |
+| PUT | `/api/patients/:id` |
+| DELETE | `/api/patients/:id` |
 
 ---
 
-## ✅ Sprint 4A – Clinical Consultation
+## Doctors
 
-- Mental Health Assessments
+| Method | Endpoint |
+|---------|----------|
+| GET | `/api/doctors` |
+| POST | `/api/doctors` |
+| PUT | `/api/doctors/:id` |
+| DELETE | `/api/doctors/:id` |
+
+---
+
+## Appointments
+
+| Method | Endpoint |
+|---------|----------|
+| GET | `/api/appointments` |
+| POST | `/api/appointments` |
+| PUT | `/api/appointments/:id` |
+| DELETE | `/api/appointments/:id` |
+
+---
+
+## Clinical Consultation
+
+### Assessments
+
+- GET `/api/assessments`
+- POST `/api/assessments`
+
+### Clinical Notes
+
+- GET `/api/clinical-notes`
+- POST `/api/clinical-notes`
+
+### Care Plans
+
+- GET `/api/care-plans`
+- POST `/api/care-plans`
+
+### Prescriptions
+
+- GET `/api/prescriptions`
+- POST `/api/prescriptions`
+
+### Follow-ups
+
+- GET `/api/follow-ups`
+- POST `/api/follow-ups`
+
+---
+
+## Clinical Workflow
+
+| Endpoint |
+|----------|
+| GET `/api/workflow/dashboard` |
+| GET `/api/workflow/patient/:patientId` |
+| GET `/api/workflow/timeline/:patientId` |
+| GET `/api/workflow/summary/:appointmentId` |
+| GET `/api/workflow/progress/:appointmentId` |
+
+---
+
+## AI Prediction
+
+| Endpoint |
+|----------|
+| POST `/api/prediction/train` |
+| POST `/api/prediction/predict` |
+| GET `/api/prediction/history` |
+| GET `/api/prediction/model-info` |
+
+---
+
+## AI Analytics
+
+| Endpoint |
+|----------|
+| GET `/api/analytics/dashboard` |
+| GET `/api/analytics/risk-distribution` |
+| GET `/api/analytics/trends` |
+| GET `/api/analytics/insights` |
+| GET `/api/analytics/report` |
+
+---
+
+## Reports & Business Intelligence
+
+| Endpoint |
+|----------|
+| GET `/api/reports/dashboard` |
+| GET `/api/reports/clinical` |
+| GET `/api/reports/operations` |
+| GET `/api/reports/executive` |
+| GET `/api/reports/export` |
+
+---
+
+## Production Monitoring
+
+| Endpoint |
+|----------|
+| GET `/api/health` |
+
+---
+
+# 📸 Application Screenshots
+
+## 🔐 Authentication
+
+- Login Page
+- Secure Authentication
+
+---
+
+## 📊 Dashboard
+
+- Executive Dashboard
+- KPI Cards
+- Recent Activity
+
+---
+
+## 👤 Patient Management
+
+- Register Patient
+- Search Patients
+- Patient Profile
+
+---
+
+## 👨‍⚕️ Doctor Management
+
+- Doctor Registration
+- Doctor Availability
+
+---
+
+## 📅 Appointment Management
+
+- Schedule Appointment
+- Appointment Status
+
+---
+
+## 🩺 Clinical Consultation
+
+- Mental Health Assessment
 - Clinical Notes
 - Care Plans
 - Prescriptions
-- Follow-Up Management
+- Follow-ups
 
 ---
 
-## ✅ Sprint 4B – Clinical Workflow
+## 📊 Clinical Workflow
 
 - Workflow Dashboard
 - Patient Timeline
-- Patient Profile
 - Consultation Summary
-- Workflow Progress Tracking
+- Workflow Progress
 
 ---
 
-## ✅ Sprint 5A – AI Predictive Operations Engine
+## 🤖 AI Prediction
 
-- Healthcare No-Show Prediction
-- Random Forest Classifier
-- Model Training
+- Prediction Dashboard
+- Train Model
+- Prediction Result
 - Prediction History
 - Model Information
-- Google Gemini AI Explanations
 
 ---
 
-## ✅ Sprint 5B – AI Analytics & Operational Intelligence
+## 📈 AI Analytics
 
 - Analytics Dashboard
 - Risk Analytics
 - AI Operational Insights
 - Prediction Reports
-- Executive KPIs
-- Operational Intelligence
 
 ---
 
-## 🚧 Sprint 6 – Reporting & Business Intelligence
+## 📊 Business Intelligence
 
-Planned Features:
-
+- Reports Dashboard
+- Clinical Reports
+- Operations Reports
 - Executive Reports
-- PDF Report Export
-- Operational Dashboards
-- Advanced Business Intelligence
-- Department Analytics
-- Performance Monitoring
 
 ---
 
-## 🚧 Sprint 7 – Deployment & Production
+## ⚙️ Production Monitoring
 
-Planned Features:
-
-- Docker Deployment
-- CI/CD Pipeline
-- Cloud Deployment
-- Production Monitoring
-- Security Hardening
-- Performance Optimization
+- System Status
+- Settings
+- Health Monitoring
 
 ---
 
-# 📚 Learning Outcomes
+# 🔐 Security Features
 
-This project helped me gain practical experience in:
+The application implements multiple production-grade security layers.
 
-## Frontend Development
+### Authentication
 
-- React.js
-- Vite
-- Tailwind CSS
-- React Router
-- Axios
-- Responsive UI Design
+- JWT Authentication
+- Protected Routes
+- Session Validation
 
 ---
 
-## Backend Development
+### API Security
 
-- Node.js
-- Express.js
-- REST API Development
+- Helmet HTTP Headers
+- Rate Limiting
+- Secure CORS
+- Centralized Error Handling
+- Request Logging
+
+---
+
+### Backend Protection
+
+- Input Validation
+- Environment Validation
+- Graceful Shutdown
+- API Health Monitoring
+
+---
+
+### Frontend Protection
+
+- Protected Pages
+- Route Guards
+- Error Pages
+- Loading States
+
+---
+
+# 🚀 Production Readiness
+
+The application has been prepared for production deployment.
+
+### Performance
+
+- Optimized API Responses
 - Feature-Based Architecture
-- Middleware
-- Request Validation
+- Modular Components
+- Efficient Routing
 
 ---
 
-## Database
+### Reliability
 
-- Supabase PostgreSQL
-- Relational Database Design
-- CRUD Operations
+- Health Check API
+- Backend Monitoring
+- ML Model Status
+- Gemini AI Status
+- Database Status
+
+---
+
+### Scalability
+
+- Modular Backend
+- Service Layer
+- Reusable Components
+- Feature-Based Modules
+
+---
+
+# 🌍 Deployment Guide
+
+Deployment documentation included in the repository:
+
+- deployment_guide.md
+- production_checklist.md
+- env_variables.md
+
+Recommended deployment platforms:
+
+### Frontend
+
+- Vercel
+- Netlify
+
+### Backend
+
+- Render
+- Railway
+
+### Database
+
+- Supabase
+
+---
+
+# ❤️ Health Monitoring
+
+The application exposes a production health endpoint.
+
+```
+GET /api/health
+```
+
+Example response:
+
+```json
+{
+  "status": "healthy",
+  "server": "online",
+  "database": "connected",
+  "ml_model": "loaded",
+  "gemini": "configured",
+  "version": "1.0.0"
+}
+```
+
+The System Status page continuously monitors:
+
+- Backend API
+- Database
+- Machine Learning Model
+- Gemini AI
+- Server Health
+
+---
+
+# 📈 Enterprise Capabilities
+
+✔ Secure Authentication
+
+✔ Clinical Workflow Management
+
+✔ AI Prediction Engine
+
+✔ Business Intelligence
+
+✔ Executive Reporting
+
+✔ Operational Analytics
+
+✔ Machine Learning
+
+✔ Google Gemini AI
+
+✔ Production Monitoring
+
+✔ Deployment Documentation
+
+---
+# 🔄 Application Workflow
+
+The platform follows an end-to-end healthcare operational workflow.
+
+```text
+User Authentication
+        │
+        ▼
+Dashboard
+        │
+        ▼
+Patient Registration
+        │
+        ▼
+Doctor Registration
+        │
+        ▼
+Appointment Scheduling
+        │
+        ▼
+Clinical Consultation
+        │
+        ▼
+Workflow Management
+        │
+        ▼
+Machine Learning Prediction
+        │
+        ▼
+Google Gemini AI Analysis
+        │
+        ▼
+Analytics Dashboard
+        │
+        ▼
+Business Intelligence Reports
+        │
+        ▼
+Executive Decision Support
+        │
+        ▼
+Production Monitoring
+```
+
+---
+
+# 🧪 Testing
+
+The project has been tested across all major modules.
+
+## Functional Testing
+
 - Authentication
-- Data Relationships
+- Patient Management
+- Doctor Management
+- Appointment Management
+- Clinical Consultation
+- Workflow Module
+- AI Prediction
+- AI Analytics
+- Reports
+- System Status
 
 ---
+
+## API Testing
+
+- Authentication APIs
+- CRUD APIs
+- Prediction APIs
+- Analytics APIs
+- Reports APIs
+- Health API
+
+---
+
+## Machine Learning Validation
+
+- Dataset preprocessing verified
+- Model training verified
+- Model serialization verified
+- Prediction pipeline verified
+- Feature importance verified
+
+---
+
+## AI Verification
+
+Google Gemini AI successfully generates:
+
+- Executive Summaries
+- Operational Insights
+- Risk Analysis
+- Reminder Strategies
+- Scheduling Recommendations
+
+---
+
+## Build Verification
+
+Frontend
+
+```bash
+npm run build
+```
+
+Backend
+
+```bash
+npm run dev
+```
+
+Health Check
+
+```text
+GET /api/health
+```
+
+All modules verified successfully.
+
+---
+
+# 📊 Performance
 
 ## Machine Learning
 
-- Python
-- Scikit-learn
+Dataset
+
+- Healthcare No-Shows Dataset
+
+Records
+
+- 106,987
+
+Model
+
 - Random Forest Classifier
-- Feature Engineering
-- Data Preprocessing
-- Model Evaluation
-- Model Serialization using Joblib
+
+Accuracy
+
+- 79.78%
+
+ROC-AUC
+
+- 73.08%
 
 ---
 
-## Artificial Intelligence
+## Frontend
+
+- React 18
+- Vite
+- Tailwind CSS
+- Responsive Design
+- Lazy Loaded Components
+
+---
+
+## Backend
+
+- Express.js
+- Feature-Based Architecture
+- REST APIs
+- Helmet Security
+- Rate Limiting
+- Compression
+
+---
+
+# 📖 Learning Outcomes
+
+This project demonstrates practical experience in:
+
+### Full Stack Development
+
+- React
+- Express.js
+- REST APIs
+- Supabase
+
+---
+
+### Database Engineering
+
+- PostgreSQL
+- Relational Database Design
+- CRUD Operations
+
+---
+
+### Machine Learning
+
+- Data Preprocessing
+- Feature Engineering
+- Random Forest Classification
+- Model Evaluation
+- Joblib Serialization
+
+---
+
+### Artificial Intelligence
 
 - Google Gemini AI
-- AI Prompt Engineering
-- Operational Intelligence
-- AI-generated Recommendations
-- Executive Summaries
+- Prompt Engineering
+- AI-assisted Decision Support
 
 ---
 
-## Software Engineering
+### Software Engineering
 
-- Git
-- GitHub
 - Modular Architecture
-- Clean Code Practices
+- Clean Code
+- Git & GitHub
+- Production Deployment
 - Debugging
-- End-to-End Integration
-- Agile Sprint-Based Development
+- API Design
 
 ---
 
-# 🎯 Future Enhancements
+# 🚀 Future Enhancements
 
-Future versions of the project may include:
+Future releases may include:
 
-- Deep Learning Models
-- Explainable AI (XAI)
-- Mental Health Risk Prediction
-- Real-Time Monitoring Dashboard
-- Email Notifications
-- SMS Reminder Integration
-- PDF Report Export
-- Cloud Deployment
-- Docker Containerization
-- Kubernetes Deployment
-- CI/CD Automation
-- Mobile Application
 - Multi-Hospital Support
 - Role-Based Access Control
+- Email Notifications
+- SMS Reminder Integration
+- Explainable AI (XAI)
+- Deep Learning Models
+- Mobile Application
+- Docker Containerization
+- Kubernetes Deployment
+- CI/CD Pipeline
+- Cloud Monitoring
 - Audit Logging
-- Advanced Analytics Dashboard
+- Multi-language Support
 
 ---
 
@@ -984,105 +1347,113 @@ Future versions of the project may include:
 
 ## Kushal Nadella
 
-### 🎓 Education
-
 Integrated M.Tech – Computer Science & Engineering
 
----
-
-### 💻 GitHub
+### GitHub
 
 https://github.com/kushalNadella
 
+### LinkedIn
+
+https://www.linkedin.com/in/kushhalnadella/
+
 ---
 
-### 💼 LinkedIn
+# 🤝 Contributing
 
-https://www.linkedin.com/in/kushalnadella/
+Contributions, suggestions, and improvements are welcome.
+
+If you would like to contribute:
+
+1. Fork the repository.
+2. Create a feature branch.
+3. Commit your changes.
+4. Open a Pull Request.
 
 ---
 
 # ⭐ Support
 
-If you found this project helpful,
+If you found this project useful, please consider giving it a ⭐ on GitHub.
 
-please consider giving this repository a ⭐ **Star** on GitHub.
-
-Your support encourages future development and continuous improvement.
+Your support motivates continuous improvement and future open-source contributions.
 
 ---
 
-# 📌 Current Project Status
-
-| Sprint | Status |
-|---------|--------|
-| Sprint 1 – Foundation | ✅ Completed |
-| Sprint 2 – Authentication | ✅ Completed |
-| Sprint 3 – Database & CRUD | ✅ Completed |
-| Sprint 4A – Clinical Consultation | ✅ Completed |
-| Sprint 4B – Clinical Workflow | ✅ Completed |
-| Sprint 5A – AI Predictive Operations Engine | ✅ Completed |
-| Sprint 5B – AI Analytics & Operational Intelligence | ✅ Completed |
-| Sprint 6 – Reporting & Business Intelligence | 🚧 Planned |
-| Sprint 7 – Deployment & Production | 🚧 Planned |
-
----
-
-# 📊 Project Summary
-
-### Total Completed Modules
-
-- Authentication
-- Patient Management
-- Doctor Management
-- Appointment Management
-- Clinical Consultation
-- Clinical Workflow
-- Patient Timeline
-- Consultation Summary
-- AI Prediction Engine
-- Machine Learning Integration
-- Google Gemini AI Integration
-- AI Analytics Dashboard
-- Risk Analytics
-- AI Operational Insights
-- Prediction Reports
-
----
-
-### Technology Stack
-
-**Frontend**
-
-- React
-- Vite
-- Tailwind CSS
-
-**Backend**
-
-- Node.js
-- Express.js
-
-**Database**
-
-- Supabase PostgreSQL
-
-**Machine Learning**
-
-- Python
-- Scikit-learn
-- Random Forest Classifier
-
-**Artificial Intelligence**
-
-- Google Gemini API
-
----
-
-# 📄 License
+# 📜 License
 
 This project is licensed under the **MIT License**.
 
+See the `LICENSE` file for more information.
+
 ---
 
-> **Built with ❤️ using React, Vite, Express.js, Supabase PostgreSQL, Python, Scikit-learn, Google Gemini AI, Tailwind CSS, and modern Full-Stack Development practices.**
+# 🏆 Project Summary
+
+| Category | Status |
+|----------|--------|
+| Authentication | ✅ Completed |
+| Patient Management | ✅ Completed |
+| Doctor Management | ✅ Completed |
+| Appointment Management | ✅ Completed |
+| Clinical Consultation | ✅ Completed |
+| Clinical Workflow | ✅ Completed |
+| AI Prediction Engine | ✅ Completed |
+| Google Gemini AI Integration | ✅ Completed |
+| AI Analytics | ✅ Completed |
+| Business Intelligence | ✅ Completed |
+| Production Monitoring | ✅ Completed |
+| Security Hardening | ✅ Completed |
+| Deployment Documentation | ✅ Completed |
+
+---
+
+# 📌 Version Information
+
+| Property | Value |
+|----------|-------|
+| Project Name | Mental Health Predictive Operations Command Center |
+| Version | 1.0.0 |
+| Release Type | Stable |
+| Architecture | Feature-Based Clean Architecture |
+| Frontend | React + Vite |
+| Backend | Express.js |
+| Database | Supabase PostgreSQL |
+| Machine Learning | Random Forest Classifier |
+| Artificial Intelligence | Google Gemini AI |
+| Dataset | Healthcare No-Shows Dataset |
+| Dataset Size | 106,987 Records |
+| Prediction Accuracy | 79.78% |
+| Deployment Status | Production Ready |
+
+---
+
+# 🙏 Acknowledgements
+
+Special thanks to the open-source community and the developers of:
+
+- React
+- Vite
+- Express.js
+- Supabase
+- Scikit-learn
+- Google Gemini AI
+- Tailwind CSS
+- Node.js
+- Python
+
+whose technologies made this project possible.
+
+---
+
+<div align="center">
+
+# 🧠 Mental Health Predictive Operations Command Center
+
+### AI-Powered • Machine Learning • Business Intelligence • Production Ready
+
+**Version 1.0.0**
+
+⭐ If you enjoyed this project, don't forget to star the repository!
+
+</div>

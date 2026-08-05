@@ -1,11 +1,16 @@
 import axios from 'axios';
 
+// Ensure baseURL handles trailing slashes cleanly
+const rawBaseUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const cleanBaseUrl = rawBaseUrl.replace(/\/+$/, '');
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api',
+  baseURL: cleanBaseUrl,
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000,
+  // Increased to 45s to accommodate Render.com free tier cold starts (instances spin down after inactivity)
+  timeout: 45000,
 });
 
 // Request Interceptor
